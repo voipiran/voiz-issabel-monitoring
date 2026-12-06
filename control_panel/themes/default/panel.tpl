@@ -101,6 +101,12 @@
   font-weight: 600;
 }
 
+#controlPanelApplication .dashboard-connection-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
 #controlPanelApplication .connection-dot {
   width: 8px;
   height: 8px;
@@ -529,7 +535,6 @@
 #controlPanelApplication .panel-is-compact .extension-card-clear,
 #controlPanelApplication .panel-is-compact .extension-call-lines,
 #controlPanelApplication .panel-is-compact .extension-call-icons,
-#controlPanelApplication .panel-is-compact .ExtensionStyle .phone-mail-container,
 #controlPanelApplication .panel-is-compact .queue-label,
 #controlPanelApplication .panel-is-compact .queue-name-separator,
 #controlPanelApplication .panel-is-compact .queue-reset,
@@ -579,6 +584,132 @@
   font-size: 13px;
 }
 
+#controlPanelApplication .ExtensionStyle .extension-originate-handle {
+  cursor: grab;
+}
+
+#controlPanelApplication .ExtensionStyle.extension-drop-target {
+  outline: 2px solid #347a62;
+  outline-offset: -2px;
+}
+
+img.extension-drag-preview {
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+#controlPanelApplication .panel-is-compact .extension-card-heading {
+  padding-inline-end: 22px;
+}
+
+#controlPanelApplication .panel-is-compact .ExtensionStyle .phone-mail-container {
+  position: absolute;
+  inset-block-start: 4px;
+  inset-inline-end: 5px;
+  margin: 0 !important;
+  padding: 0;
+}
+
+#controlPanelApplication .panel-is-compact .ExtensionStyle .phone-icon {
+  min-height: 0;
+  margin: 0;
+}
+
+#controlPanelApplication .panel-is-compact .ExtensionStyle .phone-icon > img {
+  width: 18px;
+  height: 18px;
+}
+
+#controlPanelApplication .panel-is-compact .ExtensionStyle .mail-icon {
+  display: none;
+}
+
+#controlPanelApplication .dashboard-last-update {
+  margin-inline-start: 5px;
+  padding-inline-start: 9px;
+  border-inline-start: 1px solid var(--panel-border);
+  color: var(--panel-muted);
+  font-weight: normal;
+}
+
+#controlPanelApplication .dashboard-last-update bdi,
+#controlPanelApplication .queue-wait-duration,
+#controlPanelApplication .queue-oldest-wait bdi {
+  font-variant-numeric: tabular-nums;
+}
+
+#controlPanelApplication .extension-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 2px 4px 5px;
+}
+
+#controlPanelApplication .extension-tools input,
+#controlPanelApplication .extension-tools select {
+  box-sizing: border-box;
+  min-height: 30px;
+  padding: 3px 8px;
+  border: 1px solid var(--panel-border);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--panel-ink);
+  font-size: 12px;
+}
+
+#controlPanelApplication .extension-tools input {
+  flex: 0 1 235px;
+  width: 100%;
+  min-width: 0;
+}
+
+#controlPanelApplication .ExtensionStyle.extension-filtered-out,
+#controlPanelApplication .extension-no-results {
+  display: none;
+}
+
+#controlPanelApplication .Extensions-List:has(.ExtensionStyle):not(:has(.ExtensionStyle:not(.extension-filtered-out))) .extension-no-results {
+  display: block;
+  padding: 9px;
+  color: var(--panel-muted);
+  font-size: 12px;
+}
+
+#controlPanelApplication .queue-waiting-caller {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2px 5px;
+}
+
+#controlPanelApplication .queue-wait-duration {
+  color: var(--panel-muted);
+}
+
+#controlPanelApplication .queue-oldest-wait {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: normal;
+}
+
+#controlPanelApplication .QueueView-large.queue-longest-wait {
+  border-color: #b6823f;
+  box-shadow: inset 0 0 0 1px #b6823f;
+}
+
+#controlPanelApplication .queue-longest-wait .queue-oldest-wait {
+  width: fit-content;
+  padding-inline: 5px;
+  border-radius: 4px;
+  background: #fff0d4;
+  color: #734712;
+}
+
 #controlPanelApplication .pbxpanel:fullscreen {
   box-sizing: border-box;
   min-width: 0 !important;
@@ -597,10 +728,209 @@
 #controlPanelApplication .pbxpanel:fullscreen > .ui-resizable-handle {
   display: none !important;
 }
+#controlPanelApplication[dir="rtl"] .rtl-panel-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
+  align-items: start;
+  gap: 14px;
+  direction: rtl;
+}
+
+#controlPanelApplication[dir="rtl"] .rtl-main-column {
+  display: grid;
+  min-width: 0;
+  gap: 12px;
+}
+
+#controlPanelApplication[dir="rtl"] .rtl-main-column > .left-container,
+#controlPanelApplication[dir="rtl"] .rtl-panel-columns > .right-container {
+  float: none;
+  width: auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+#controlPanelApplication[dir="rtl"] .rtl-extension-groups .pbxpanel + .pbxpanel,
+#controlPanelApplication[dir="rtl"] .right-container .pbxpanel + .pbxpanel {
+  margin-block-start: 10px;
+}
+
+#controlPanelApplication[dir="rtl"] .rtl-extension-groups dd,
+#controlPanelApplication[dir="rtl"] .right-container dd {
+  margin: 0;
+}
+
+@media (max-width: 1050px) {
+  #controlPanelApplication[dir="rtl"] .rtl-panel-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+#controlPanelApplication[dir="rtl"] :is(.rtl-main-column, .right-container, .pbxpanel, .dashboard-status, .dashboard-connection,
+.dashboard-summary, .dashboard-stat, .extension-tools, .operator-title-container, .right-container dt,
+.queue-card-header, .queue-card-body, .queue-metrics, .queue-waiting-heading, .queue-waiting-caller,
+.trunk-card-content, .sortablepanelview, .queue-cards, .agent-container) {
+  direction: rtl !important;
+  text-align: start !important;
+}
+
+#controlPanelApplication[dir="rtl"] .dashboard-stat span,
+#controlPanelApplication[dir="rtl"] .extension-tools :is(input, select) {
+  direction: rtl !important;
+  text-align: right !important;
+}
+
+#controlPanelApplication[dir="rtl"] .dashboard-connection {
+  flex-wrap: wrap;
+}
+
+#controlPanelApplication[dir="rtl"] .dashboard-summary {
+  justify-content: flex-start;
+}
+
+#controlPanelApplication[dir="rtl"] .operator-title-container {
+  gap: 6px;
+}
+
+#controlPanelApplication[dir="rtl"] .rtl-area-heading {
+  min-height: 30px;
+  margin-bottom: 4px;
+}
+
+#controlPanelApplication[dir="rtl"] .rtl-area-name {
+  overflow-wrap: anywhere;
+}
+
+#controlPanelApplication[dir="rtl"] .rtl-area-count,
+#controlPanelApplication[dir="rtl"] .paneledittitle {
+  float: none;
+  margin: 0;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font-size: 11px;
+}
+
+#controlPanelApplication[dir="rtl"] .paneledittitle {
+  margin-inline-start: auto;
+}
+
+#controlPanelApplication[dir="rtl"] .rtl-extension-groups .sortablepanelview {
+  min-height: 22px;
+}
+
+#controlPanelApplication[dir="rtl"] .pbxpanel:not(.panel-is-compact) .sortablepanelview {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 208px), 1fr));
+  gap: 8px;
+}
+
+#controlPanelApplication[dir="rtl"] .pbxpanel:not(.panel-is-compact) .ExtensionStyle:not(.extension-filtered-out) {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) max-content;
+  align-items: start;
+  gap: 5px;
+  width: auto;
+  min-width: 0;
+  min-height: 64px;
+  height: auto;
+  margin: 0;
+  box-sizing: border-box;
+  direction: rtl !important;
+}
+
+#controlPanelApplication[dir="rtl"] .extension-card-label {
+  float: none;
+  width: auto;
+  min-width: 0;
+  height: auto;
+  padding: 0;
+}
+
+#controlPanelApplication[dir="rtl"] .extension-card-heading {
+  float: none;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  line-height: 16px;
+  direction: rtl !important;
+}
+
+#controlPanelApplication[dir="rtl"] .rtl-extension-number {
+  flex: 0 0 auto;
+  color: var(--panel-ink);
+}
+
+#controlPanelApplication[dir="rtl"] .extension-card-name {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--panel-ink);
+  text-overflow: ellipsis;
+}
+
+#controlPanelApplication[dir="rtl"] .extension-card-label > br,
+#controlPanelApplication[dir="rtl"] .extension-card-clear {
+  display: none;
+}
+
+#controlPanelApplication[dir="rtl"] .pbxpanel:not(.panel-is-compact) .extension-call-lines {
+  position: static;
+  direction: rtl !important;
+}
+
+#controlPanelApplication[dir="rtl"] .ExtensionStyle .extension-call-details .monitor {
+  direction: rtl !important;
+  text-align: right !important;
+}
+
+#controlPanelApplication[dir="rtl"] .ExtensionStyle .phone-mail-container {
+  padding: 0;
+  direction: rtl !important;
+}
+
+#controlPanelApplication[dir="rtl"] .panel-is-compact .extension-card-heading {
+  padding-inline-end: 22px;
+}
+
+#controlPanelApplication[dir="rtl"] .queue-card-title,
+#controlPanelApplication[dir="rtl"] .queue-waiting-empty,
+#controlPanelApplication[dir="rtl"] .Queue-Agents {
+  text-align: right !important;
+}
+
+#controlPanelApplication[dir="rtl"] .QueueView-large {
+  display: block;
+  width: 100%;
+  margin-inline: 0;
+}
+
+#controlPanelApplication[dir="rtl"] .panel-is-compact .QueueView-large {
+  width: auto;
+}
+
+#controlPanelApplication[dir="rtl"] .agent-container {
+  gap: 3px;
+  margin: 0;
+}
+
+#controlPanelApplication[dir="rtl"] .agent-container .circle {
+  flex-shrink: 0;
+  margin: 0;
+}
+
+#controlPanelApplication[dir="rtl"] .agent-container img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
 {/literal}
 </style>
 
-<div id="controlPanelApplication">
+<div id="controlPanelApplication" lang="fa" dir="rtl">
 
 <style type="text/css">
     @font-face { ... }
@@ -617,13 +947,18 @@
     <div class="containerAll">
         <div class="statusbar dashboard-status">
             {literal}
-            <div class="dashboard-connection" role="status">
+            <div class="dashboard-connection">
+                <span class="dashboard-connection-state" role="status">
                 {{#if connected}}
                     <span class="connection-dot connection-online" aria-hidden="true"></span>
                     متصل
                 {{else}}
                     <span class="connection-dot" aria-hidden="true"></span>
                     در انتظار اتصال
+                {{/if}}
+                </span>
+                {{#if lastSuccessfulUpdate}}
+                    <span class="dashboard-last-update">آخرین به‌روزرسانی موفق <bdi dir="ltr">{{lastSuccessfulUpdate}}</bdi></span>
                 {{/if}}
             </div>
             <div class="dashboard-summary">
@@ -655,7 +990,9 @@
             </div>
             {/literal}
         </div>
-<div class="left-container" id="left-container">
+        <div class="rtl-panel-columns">
+            <div class="rtl-main-column">
+                <div class="left-container" id="left-container">
         {literal}{{#view App.BaseSortableView }}{/literal}
         {* La lista de las extensiones no asignadas a alguna de las áreas *}
         {literal}
@@ -663,8 +1000,16 @@
                 <button type="button" class="panel-compact" title="نمای فشرده" aria-label="نمای فشرده" aria-pressed="false"><i class="fa fa-th" aria-hidden="true"></i></button>
                 <button type="button" class="panel-fullscreen" title="تمام‌صفحه / بازگشت" aria-label="تمام‌صفحه / بازگشت"><i class="fa fa-expand" aria-hidden="true"></i></button>
               <dt class="operator-title-container" id="operator-title-container">
-                <i class="fa fa-phone" style="font-size:20px; padding-right:5px;"></i> {/literal}{$AREA_DESCR_EXTENSION}{literal}
+                <i class="fa fa-phone" style="font-size:18px;"></i> {/literal}{$AREA_DESCR_EXTENSION}{literal}
               </dt>
+                <div class="extension-tools">
+                    <input type="search" class="extension-search" aria-label="جست‌وجوی شماره یا نام" placeholder="جست‌وجوی شماره یا نام" autocomplete="off">
+                    <select class="extension-status-filter" aria-label="فیلتر وضعیت داخلی">
+                        <option value="all">همهٔ داخلی‌ها</option>
+                        <option value="online">آنلاین</option>
+                        <option value="on-call">در حال مکالمه</option>
+                    </select>
+                </div>
                  <div class="Extensions-List" id="Extensions-List">
                     {{#if finishedloading}}
                         {{#view App.SortablePanelView }}
@@ -674,6 +1019,7 @@
                                 <br/>
                             {{/each}}
                         {{/view}}
+                        <div class="extension-no-results" role="status">داخلی مطابق این جست‌وجو پیدا نشد.</div>
                     {{else}}
                 <img class="icon" src="modules/{/literal}{$module_name}{literal}/images/loading.gif"/>
                 {{/if}}
@@ -681,12 +1027,12 @@
             {{/view}}
         {/literal}
         {literal}{{/view}}{/literal}{* App.BaseSortableView *}
-                {literal}{{#view App.FAQView }}{/literal}
+                {literal}{{#view App.FAQView class="rtl-extension-groups"}}{/literal}
         {literal}{{#view App.BaseSortableView }}{/literal}
         {* La lista de las extensiones asignadas al área 1 *}
             {literal}
                 {{#view App.PBXPanelView controllerBinding="area1" }}
-                    {{view App.EditableTitleView }}
+                    {{view App.EditableTitleView class="operator-title-container rtl-area-heading"}}
                     <dd>
                     <div class="Extensions-List" id="Extensions-List">
                         {{#if finishedloading}}
@@ -703,11 +1049,11 @@
                     </div>
                     </dd>
                 {{/view}}
-            {/literal}</br>
+            {/literal}
         {* La lista de las extensiones asignadas al área 2 *}
                 {literal}
                 {{#view App.PBXPanelView controllerBinding="area2" }}
-                    {{view App.EditableTitleView }}
+                    {{view App.EditableTitleView class="operator-title-container rtl-area-heading"}}
                     <dd>
                     <div class="Extensions-List" id="Extensions-List">
                         {{#if finishedloading}}
@@ -724,12 +1070,12 @@
                     </div>
                     </dd>
                 {{/view}}
-            {/literal}</br>
+            {/literal}
 			
 			        {* La lista de las extensiones asignadas al área 3 *}
                 {literal}
                 {{#view App.PBXPanelView controllerBinding="area3" }}
-                    {{view App.EditableTitleView }}
+                    {{view App.EditableTitleView class="operator-title-container rtl-area-heading"}}
                     <dd>
                     <div class="Extensions-List" id="Extensions-List">
                         {{#if finishedloading}}
@@ -746,14 +1092,61 @@
                     </div>
                     </dd>
                 {{/view}}
-            {/literal}</br>
+            {/literal}
 
         {literal}{{/view }}{/literal} {* App.BaseSortableView *}
         {literal}{{/view}}{/literal} {* App.FAQView *}
        
         </div>
-       
-        <div class="right-container">
+                <div class="left-container">
+        {literal}{{#view App.BaseSortableView }}{/literal}
+        {* La lista de las troncales VoIP *}
+        <div>
+        {literal}
+            {{#view App.PBXPanelView controllerBinding="iptrunks" }}
+                <button type="button" class="panel-fullscreen" title="تمام‌صفحه / بازگشت" aria-label="تمام‌صفحه / بازگشت"><i class="fa fa-expand" aria-hidden="true"></i></button>
+                <dt class="operator-title-container">
+                    ترانک‌های <bdi dir="ltr">SIP/IAX</bdi>
+                </dt>
+                {{#if finishedloading}}
+                    <div>
+                        {{#each }}
+                            {{view App.IPTrunkView class="TrunkStyle"}}
+                        {{else}}
+                            <br/>
+                        {{/each}}
+                    </div>
+                {{else}}
+                    <img class="icon" src="modules/{/literal}{$module_name}{literal}/images/loading.gif"/>
+                {{/if}}
+            {{/view}}
+        {/literal}
+        </div>
+        {* La lista de las troncales DAHDI *}
+        <div hidden>
+        {literal}
+            {{#view App.PBXPanelView controllerBinding="dahdi" }}
+            <dt class="operator-title-container">
+                {/literal}{$AREA_DESCR_TRUNKS}{literal}
+              </dt>
+                    {{#if finishedloading}}
+                        <div>
+                            {{#each }}
+                                {{view App.DAHDISpanView class="TrunkStyle"}}
+                            {{else}}
+                                <br/>
+                            {{/each}}
+                        </div>
+                    {{else}}
+                <img class="icon" src="modules/{/literal}{$module_name}{literal}/images/loading.gif"/>
+                {{/if}}
+            {{/view}}
+        {/literal}
+        </div>
+        {literal}{{/view}}{/literal}{* App.BaseSortableView *}
+        </div>
+            </div>
+            <div class="right-container">
         {literal}{{#view App.FAQView }}{/literal}
         {literal}{{#view App.BaseSortableView }}{/literal}
        
@@ -777,7 +1170,7 @@
                     {{/if}}
                     </dd>
                 {{/view}}
-            {/literal}<br>
+            {/literal}
         {* La lista de las conferencias *}
             {literal}
                 {{#view App.PBXPanelView controllerBinding="conferences" }}
@@ -797,7 +1190,7 @@
                     {{/if}}
                     </dd>
                 {{/view}}
-            {/literal}<br>
+            {/literal}
         {* La lista de los parqueos *}
             {literal}
                 {{#view App.PBXPanelView controllerBinding="parkinglots" }}
@@ -821,62 +1214,14 @@
          {literal}{{/view }}{/literal} {* App.BaseSortableView *}
          {literal}{{/view}}{/literal} {* App.FAQView *}
          </div>
-           
-        <div class="left-container">
-        {literal}{{#view App.BaseSortableView }}{/literal}
-        {* La lista de las troncales VoIP *}
-        <div style="width:100%; float:left">
-        {literal}
-            {{#view App.PBXPanelView controllerBinding="iptrunks" }}
-                <button type="button" class="panel-fullscreen" title="تمام‌صفحه / بازگشت" aria-label="تمام‌صفحه / بازگشت"><i class="fa fa-expand" aria-hidden="true"></i></button>
-                <dt class="operator-title-container" id="operator-title-container";">
-                    {/literal}{$AREA_DESCR_TRUNKSSIP}{literal}
-                </dt>
-                {{#if finishedloading}}
-                    <div>
-                        {{#each }}
-                            {{view App.IPTrunkView class="TrunkStyle"}}
-                        {{else}}
-                            <br/>
-                        {{/each}}
-                    </div>
-                {{else}}
-                    <img class="icon" src="modules/{/literal}{$module_name}{literal}/images/loading.gif"/>
-                {{/if}}
-            {{/view}}
-        {/literal}
         </div>
-        {* La lista de las troncales DAHDI *}
-        <div style="width:50%; float:left; display: none;">
-        {literal}
-            {{#view App.PBXPanelView controllerBinding="dahdi" }}
-            <dt class="operator-title-container" id="operator-title-container";">
-                {/literal}{$AREA_DESCR_TRUNKS}{literal}
-              </dt>
-                    {{#if finishedloading}}
-                        <div>
-                            {{#each }}
-                                {{view App.DAHDISpanView class="TrunkStyle"}}
-                            {{else}}
-                                <br/>
-                            {{/each}}
-                        </div>
-                    {{else}}
-                <img class "icon" src="modules/{/literal}{$module_name}{literal}/images/loading.gif"/>
-                {{/if}}
-            {{/view}}
-        {/literal}
-        </div>
-        {literal}{{/view}}{/literal}{* App.BaseSortableView *}
-        </div>
-       
     </div>
 </script><!-- data-template-name="desktop" -->
 
 
   {* باکس های داخلی صف *}
 <script type="text/x-handlebars" data-template-name="extension">
-<div class="extension-card-info" style="float:left; border: black solid 0px; z-index:2;">
+<div class="extension-card-info">
 <a class="pbxtooltip" href="#">
      <img class="extension-info-icon" src="modules/{$module_name}/images/info.png" alt="" />
      <div>
@@ -897,9 +1242,9 @@
 <div class="extension-card-label">
 {literal}
 <div class="extension-card-heading">
-    <span style="color:#2c3e50;"><b>{{extension}}</b></span>
-    {{#if view.truncatedDescription}}
-        <span class="extension-card-name" style="margin-left:7px; color:#34495e;"><b>{{view.truncatedDescription}}</b></span>
+    <bdi class="rtl-extension-number" dir="ltr">{{extension}}</bdi>
+    {{#if description}}
+        <bdi class="extension-card-name" dir="auto" {{bind-attr title=description}}>{{description}}</bdi>
     {{/if}}
     {{#if description}}<bdi class="extension-compact-name" dir="auto" {{bind-attr title=description}}>{{description}}</bdi>{{/if}}
 </div><br/>
@@ -918,9 +1263,9 @@
 {/literal}
 </div>
 {literal}
-<div class="phone-mail-container" style="float:right; margin-left:8px; overflow:hidden;">
+<div class="phone-mail-container">
   <div class="phone-icon" style="float:left;">
-    {{view App.DraggablePhoneIconView iconBinding="view.extensionIcon"}}
+    {{view App.DraggablePhoneIconView iconBinding="view.extensionIcon" title="برای تماس، این آیکون را روی کارت داخلی مقصد بکشید"}}
   </div>
   {{#if unreadMail }}
   <div class="mail-icon" style="float:left; margin-left:4px;">
@@ -976,7 +1321,7 @@
             DAHDI/{{span}}: {{formatChanRange}}<br/>
             <!-- Mostrar los números de los canales en la alarma -->
             {{#each chan}}<span {{bindAttr style="alarmstyle"}}>{{chan}}</span>{{/each}}
-           
+
             <!-- Mostrar las llamadas activas no clasificadas en un canal canal -->
             {{#if active}}
             <ul>
@@ -1015,7 +1360,11 @@
     {literal}
     <div class="Queue-Container queue-card">
         <div class="queue-card-header">
-            <div class="queue-card-title"><span class="queue-label">صف</span> <bdi dir="ltr">{{extension}}</bdi><span class="queue-name"><span class="queue-name-separator" aria-hidden="true"> · </span><bdi dir="auto">{{description}}</bdi></span></div>
+            <div class="queue-card-title"><span class="queue-label">صف</span> <bdi dir="ltr">{{extension}}</bdi><span class="queue-name"><span class="queue-name-separator" aria-hidden="true"> · </span><bdi dir="auto">{{description}}</bdi></span>
+                {{#if oldestWait}}
+                    <span class="queue-oldest-wait">بیشترین انتظار <bdi dir="ltr">{{oldestWait}}</bdi></span>
+                {{/if}}
+            </div>
             <span class="queue-compact-count" title="تعداد تماس‌گیرندگان منتظر">
                 {{#if callers.length}}
                     <strong class="queue-waiting-count queue-waiting-active">{{callers.length}}</strong>
@@ -1045,7 +1394,10 @@
                     {{/if}}
                 </div>
                 {{#each callers}}
-                    <div class="queue-waiting-caller"><bdi dir="ltr">{{CallerIDNum}}</bdi></div>
+                    <div class="queue-waiting-caller">
+                        <bdi dir="ltr">{{CallerIDNum}}</bdi>
+                        <bdi class="queue-wait-duration" dir="ltr" title="زمان انتظار">{{#if formatWait}}{{formatWait}}{{else}}–{{/if}}</bdi>
+                    </div>
                 {{else}}
                     <div class="queue-waiting-empty">تماسی در انتظار نیست</div>
                 {{/each}}
@@ -1118,8 +1470,9 @@
 {{view Ember.TextField valueBinding="description" }}
 <button {{action "save" bubbles=false }}>{/literal}{$LBL_SAVE_NAME}{literal}</button>
 {{else}}
-{{description}} -- {{length}} ext
-<span class="paneledittitle" {{action "edit" bubbles=false }}>[{/literal}{$LBL_EDIT_NAME}{literal}]</span>
+<bdi class="rtl-area-name" dir="auto">{{description}}</bdi>
+<span class="rtl-area-count">{{length}} داخلی</span>
+<span class="paneledittitle" {{action "edit" bubbles=false }}>{/literal}{$LBL_EDIT_NAME}{literal}</span>
 {{/if}}
 {/literal}
 </script>
@@ -1145,17 +1498,12 @@ var var_init = {$VAR_INIT};
     if (!root) return;
 
     root.addEventListener('click', function (event) {
-        var button = event.target.closest('.panel-compact, .panel-fullscreen');
+        var button = event.target.closest('.panel-fullscreen');
         if (!button) return;
 
         var panel = button.closest('.pbxpanel');
         if (!panel) return;
 
-        if (button.classList.contains('panel-compact')) {
-            var compact = panel.classList.toggle('panel-is-compact');
-            button.setAttribute('aria-pressed', String(compact));
-            return;
-        }
         if (!document.fullscreenEnabled) return;
 
         var fullscreen = document.fullscreenElement === panel

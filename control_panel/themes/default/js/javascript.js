@@ -30,7 +30,7 @@ $.extend($.ui.draggable.prototype, (function (orig) {
           return {
             _mouseCapture: function (event) {
               var result = orig.call(this, event);
-              if (result && $.browser.msie) event.stopPropagation();
+              if (result && $.browser && $.browser.msie) event.stopPropagation();
               return result;
             }
           };
@@ -64,7 +64,11 @@ function applyCallCollectionChanges(pbxobject, changes) {
         if (field === 'callers') {
             next.sort(function(a, b) { return (a.Position || 0) - (b.Position || 0); });
         }
-        pbxobject.set(field, next);
+        if (field === 'callers' && typeof pbxobject.setCallers === 'function') {
+            pbxobject.setCallers(next);
+        } else {
+            pbxobject.set(field, next);
+        }
     }
 }
 
@@ -348,14 +352,31 @@ $(document).ready(function() {
 			return (regs != null) ? regs[1] : this.get('fullchannel');
 		}.property('fullchannel')
 	});
+    function formatQueueWait(since) {
+        if (since === null) return null;
+        return formatoMilisegundo(Math.max(0, App.ticks.get('tick500') - since * 1000));
+    }
+
+    App.QueueCaller = Ember.Object.extend({
+        queueStart: function() {
+            var since = Number(this.get('QueueSince'));
+            return Number.isFinite(since) && since > 0 ? since : null;
+        }.property('QueueSince'),
+
+        formatWait: function() {
+            return formatQueueWait(this.get('queueStart'));
+        }.property('queueStart', 'App.ticks.tick500')
+    });
+
 	App.Queue = Ember.Object.extend({
 		extension:		null,
 		description:	null,
 		members:		null,
 		callers:		null,
+        hasLongestWait: false,
 		
 		init: function() {
-			if (this.get('callers') == null) this.set('callers', []);
+			this.setCallers(this.get('callers') || []);
 			var members = this.get('members');
 			if (members == null) members = [];
 			this.setMembers(members);
@@ -364,6 +385,23 @@ $(document).ready(function() {
 			return 'QUEUE/' + this.get('extension');
 		}.property('extension'),
 	
+        setCallers: function(callers) {
+            this.set('callers', callers.map(function(caller) {
+                return caller instanceof App.QueueCaller ? caller : App.QueueCaller.create(caller);
+            }));
+        },
+
+        oldestQueueSince: function() {
+            return this.get('callers').reduce(function(oldest, caller) {
+                var since = caller.get('queueStart');
+                return since !== null && (oldest === null || since < oldest) ? since : oldest;
+            }, null);
+        }.property('callers.@each.queueStart'),
+
+        oldestWait: function() {
+            return formatQueueWait(this.get('oldestQueueSince'));
+        }.property('oldestQueueSince', 'App.ticks.tick500'),
+
 		setMembers: function (members) {
 			//console.log(members)
 			for (var i = 0; i < members.length; i++)
@@ -516,6 +554,54 @@ $(document).ready(function() {
 		},
      
 		classNames: ['pbxpanel'],
+        didInsertElement: function() {
+            this._super();
+            var search = this.$('.extension-search');
+            if (search.length) {
+                search.val(this.get('controller.parentcontroller.extensionSearch'));
+                this.$('.extension-status-filter').val(this.get('controller.parentcontroller.extensionFilter'));
+            }
+            if (!this.$('.panel-compact').length) return;
+            try {
+                this.applyCompactLayout(window.localStorage.getItem(this.compactStorageKey()) === 'compact');
+            } catch (error) {
+                // Storage can be disabled. The toggle still works for this visit.
+            }
+        },
+
+        compactStorageKey: function() {
+            return 'issabel-call-monitoring:' + window.location.pathname + ':' + this.get('controller.name');
+        },
+
+        applyCompactLayout: function(compact) {
+            this.$().toggleClass('panel-is-compact', compact);
+            this.$('.panel-compact').attr('aria-pressed', String(compact));
+        },
+
+        click: function(event) {
+            if (!$(event.target).closest('.panel-compact').length) return;
+            var compact = !this.$().hasClass('panel-is-compact');
+            this.applyCompactLayout(compact);
+            try {
+                window.localStorage.setItem(this.compactStorageKey(), compact ? 'compact' : 'full');
+            } catch (error) {
+                // Keep the selected layout until the page closes.
+            }
+            return false;
+        },
+
+        input: function(event) {
+            if ($(event.target).is('.extension-search')) {
+                this.set('controller.parentcontroller.extensionSearch', event.target.value);
+            }
+        },
+
+        change: function(event) {
+            if ($(event.target).is('.extension-status-filter')) {
+                this.set('controller.parentcontroller.extensionFilter', event.target.value);
+            }
+        },
+
 		attributeBindings: ['style'],
 		style: function() {
 			var s = '';
@@ -531,10 +617,12 @@ $(document).ready(function() {
 	});
 	App.SortablePanelView = Ember.View.extend(JQ.Widget, {
 		uiType:			'sortable',
-		uiOptions:		['connectWith', 'revert', 'cursor'],
+		uiOptions:		['connectWith', 'revert', 'cursor', 'cancel', 'items'],
 		uiEvents:		['receive', 'update'],
 		classNames:		['sortablepanelview'],
 		connectWith:	'.sortablepanelview',
+		items: '> .ExtensionStyle:not(.extension-filtered-out)',
+		cancel: 'input,textarea,button,select,option,.extension-originate-handle',
 		revert:			true,
 		cursor:			'crosshair',
 		
@@ -643,7 +731,8 @@ $(document).ready(function() {
 		uiType: ['sortable'],
 		//tagName: 'ul',
 		classNames: ['lisortable'],
-		uiOptions: ['opacity', 'cursor'],
+		uiOptions: ['opacity', 'cursor', 'cancel'],
+		cancel: 'input,textarea,button,select,option,.extension-originate-handle',
 		cursor: 'move'
 	});
 	
@@ -673,9 +762,44 @@ $(document).ready(function() {
 			return s.substr(0, 15) + '...';
 		}.property('context.description')
 	});
-	App.ExtensionView = App.PBXElementView.extend({
-		classNames: ['ExtensionStyle'],
-		classNameBindings: ['onCall:pbx-in-call'],
+    function normalizeExtensionSearch(value) {
+        return String(value == null ? '' : value)
+            .replace(/[۰-۹٠-٩]/g, function(digit) {
+                return String(digit.charCodeAt(0) & 15);
+            })
+            .replace(/[يى]/g, 'ی').replace(/ك/g, 'ک').replace(/\u200c/g, '')
+            .trim().toLowerCase();
+    }
+
+	App.ExtensionView = App.PBXElementView.extend(JQ.Widget, {
+        classNames: ['ExtensionStyle'],
+        uiType: ['droppable'],
+        uiOptions: ['accept'],
+        uiEvents: ['over', 'out', 'drop'],
+        accept: function(source) {
+            return source.is('.extension-originate-handle') && source.closest('.ExtensionStyle')[0] !== this;
+        },
+        over: function() {
+            this.$().addClass('extension-drop-target');
+        },
+        out: function() {
+            this.$().removeClass('extension-drop-target');
+        },
+        drop: function(event, ui) {
+            this.out();
+            originateFromDrag(this, ui);
+        },
+		classNameBindings: ['onCall:pbx-in-call', 'filteredOut:extension-filtered-out'],
+        filteredOut: function() {
+            var search = normalizeExtensionSearch(this.get('controller.parentcontroller.extensionSearch'));
+            var filter = this.get('controller.parentcontroller.extensionFilter');
+            if (filter === 'online' && !this.get('context.registered')) return true;
+            if (filter === 'on-call' && !this.get('onCall')) return true;
+            return search !== '' &&
+                normalizeExtensionSearch(this.get('context.extension')).indexOf(search) === -1 &&
+                normalizeExtensionSearch(this.get('context.description')).indexOf(search) === -1;
+        }.property('controller.parentcontroller.extensionSearch', 'controller.parentcontroller.extensionFilter',
+            'context.registered', 'onCall', 'context.extension', 'context.description'),
 		onCall: function() {
 			return this.get('context.trunkstate') === 'Up';
 		}.property('context.trunkstate'),
@@ -711,6 +835,7 @@ $(document).ready(function() {
 	});
 	App.QueueView = App.PBXElementView.extend({
 		classNames: ['pbxelement', 'pbxactive'],
+		classNameBindings: ['context.hasLongestWait:queue-longest-wait'],
 		templateName: 'queue'
 	});
 	App.ConferenceView = App.PBXElementView.extend({
@@ -741,54 +866,59 @@ $(document).ready(function() {
 		icon: null,	// <-- seteado en la plantilla con cada icono requerido
 		
 		drop: function(event, ui) {
-			if (ui == null) return;
-
-			var targetExtension = this.get('context');
-			var dropped_id = ui.draggable.parents('.pbxelement').attr('data-idattr');
-
-			var dstController = this.get('controller');			
-
-			// Localizar el DesktopController
-			var parentController = dstController.get('parentcontroller');
-			
-			// Localizar el controlador que provee la extensión
-			var r = parentController.localizarControladorExtension('idattr', dropped_id);
-			var srcController = r[0];
-			var extpos = r[1];
-			if (srcController == null) {
-				console.error('BUG: failed to fetch srcController for extension!');
-				return;
-			}
-			var sourceExtension = srcController.objectAt(extpos);
-
-			$.post('index.php?menu=' + module_name + '&rawmode=yes', {
-				menu:		module_name, 
-				rawmode:	'yes',
-				action:		'callExtension',
-				source:		sourceExtension.get('extension'),
-				target:		targetExtension.get('extension')
-			},
-			function(respuesta) {
-				verificar_error_session(respuesta);
-				/*
-				if (respuesta.status == 'error') {
-					mostrar_mensaje_error(respuesta.message);
-				}
-				*/
-				console.debug(respuesta);
-			}.bind(this), 'json');
+			originateFromDrag(this, ui);
 		}
 	});
 	
+
+    function originateFromDrag(targetView, ui) {
+        if (!ui || !ui.draggable) return;
+
+        var sourceCard = ui.draggable.closest('.ExtensionStyle');
+        var sourceId = sourceCard.attr('data-idattr');
+        var target = targetView.get('context.extension');
+        var controller = targetView.get('controller.parentcontroller');
+        if (!sourceId || !target || !controller || sourceCard.data('originatePending')) return;
+
+        var found = controller.localizarControladorExtension('idattr', sourceId);
+        if (!found) return;
+
+        var source = found[0].objectAt(found[1]).get('extension');
+        if (!source || String(source) === String(target)) return;
+
+        sourceCard.data('originatePending', true);
+        $.post('index.php?menu=' + module_name + '&rawmode=yes', {
+            menu: module_name,
+            rawmode: 'yes',
+            action: 'callExtension',
+            source: source,
+            target: target
+        }, function(response) {
+            verificar_error_session(response);
+            if (response.status === 'error') alert(response.message || 'ایزابل نتوانست تماس را برقرار کند.');
+        }, 'json').fail(function() {
+            alert('ارسال درخواست تماس ممکن نشد.');
+        }).always(function() {
+            sourceCard.removeData('originatePending');
+        });
+    }
+
 	/* La siguiente vista representa un icono de teléfono que puede ser 
 	 * arrastrado además de recibir arrastres. */
 	App.DraggablePhoneIconView = App.DroppableIconView.extend({
-		uiType:		['droppable', 'draggable'],
-		uiOptions:	['revert', 'cursor', 'zIndex'],
-		revert:		true,
-		cursor:		'crosshair',
-		zIndex:		990,
-		
+        classNames: ['extension-originate-handle'],
+        attributeBindings: ['title'],
+        uiType: ['draggable'],
+        uiEvents: [],
+        uiOptions: ['revert', 'cursor', 'zIndex', 'helper'],
+        revert: 'invalid',
+        cursor: 'grabbing',
+        zIndex: 1100,
+        helper: function() {
+            return $(this).clone().removeAttr('id').addClass('extension-drag-preview')
+                .appendTo(document.fullscreenElement || document.body);
+        },
+
 		doubleClick: function (event) {
 			var targetExtension = this.get('context');
 			$.post('index.php?menu=' + module_name + '&rawmode=yes', {
@@ -829,6 +959,9 @@ $(document).ready(function() {
 		reconnectTimer: null,
 		stopping: false,
 		summaryReady: false,
+		extensionSearch: '',
+		extensionFilter: 'all',
+		lastSuccessfulUpdate: null,
 		summaryTotal: 0,
 		summaryOnline: 0,
 		summaryOffline: 0,
@@ -899,7 +1032,12 @@ $(document).ready(function() {
                 }
                 this.manejarRespuestaSnapshot(response);
                 succeeded = true;
-                this.set('connected', true);
+                this.setProperties({
+                    connected: true,
+                    lastSuccessfulUpdate: new Date().toLocaleTimeString('fa-IR', {
+                        hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+                    })
+                });
             }.bind(this));
             request.fail(function() {
                 this.set('connected', false);
@@ -1046,8 +1184,15 @@ $(document).ready(function() {
                 });
             }, this);
 
-            this.get('queues').forEach(function(queue) {
+            var queues = this.get('queues');
+            var earliest = null;
+            queues.forEach(function(queue) {
                 waiting += queue.get('callers.length') || 0;
+                var since = queue.get('oldestQueueSince');
+                if (since !== null && (earliest === null || since < earliest)) earliest = since;
+            });
+            queues.forEach(function(queue) {
+                queue.set('hasLongestWait', earliest !== null && queue.get('oldestQueueSince') === earliest);
             });
 
             this.setProperties({
@@ -1145,6 +1290,10 @@ $(document).ready(function() {
 					refreshAgents(obj.memberRefresh, obj.extension);
 					pbxobject.set(k, obj[k]);
 					break;
+                case 'callers':
+                    if (obj.objtype === 'queues') pbxobject.setCallers(obj.callers);
+                    else pbxobject.set(k, obj[k]);
+                    break;
 				case 'members':	// para colas
 					//pbxobject.setMembers(obj[k]);
 					break;
@@ -1167,7 +1316,7 @@ $(document).ready(function() {
         deletePBXObject: function(obj) {
             if (obj.objtype === 'phones') {
                 var found = this.localizarControladorExtension('channel', obj.key);
-                if (found) { found[0].removeAt(found[1]); extensionCounts.totalExtensions--; }
+                if (found) found[0].removeAt(found[1]);
                 return;
             }
             var controller = this.get(obj.objtype);

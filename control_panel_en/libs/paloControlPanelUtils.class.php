@@ -175,7 +175,7 @@ class paloControlPanelUtils
     	
         $ami = new AGI_AsteriskManager2();
         if (!$ami->connect('localhost', 'admin', obtenerClaveAMIAdmin())) {
-            $this->_errMsg = _tr("Error when connecting to Asterisk Manager");
+            $this->errMsg = _tr("Error when connecting to Asterisk Manager");
             return FALSE;
         }
         
@@ -261,9 +261,9 @@ class paloControlPanelUtils
     private function _getDialString($ami, $source)
     {
         $dialchan = $ami->database_get('DEVICE', "$source/dial");
-        if ($dialchan === FALSE) {
-            $this->_errMsg = _tr("Failed to query dialchannel for source extension");
-            return array(NULL, NULL);
+        if ($dialchan === FALSE || $dialchan === NULL || $dialchan === '') {
+            $this->errMsg = _tr("Failed to query dialchannel for source extension");
+            return array(FALSE, NULL);
         }
         $cidname = $ami->database_get('AMPUSER', "$source/cidname");
         if ($cidname === FALSE) $cidname = '(unknown)';
