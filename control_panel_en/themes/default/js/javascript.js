@@ -675,12 +675,16 @@ $(document).ready(function() {
 	});
 	App.ExtensionView = App.PBXElementView.extend({
 		classNames: ['ExtensionStyle'],
+		classNameBindings: ['onCall:pbx-in-call'],
+		onCall: function() {
+			return this.get('context.trunkstate') === 'Up';
+		}.property('context.trunkstate'),
 		templateName: 'extension',
 		click: function(event) {
     // Obtener los atributos de la vista
     const attributes = event.currentTarget.attributes;
     // Llamar a la función selectExtension con los atributos
-    const monitorElements = event.target.querySelectorAll('.monitor');
+    const monitorElements = event.currentTarget.querySelectorAll('.monitor');
     const titleData = {};
     
 	    // Itera sobre los elementos encontrados y agrega los valores al objeto
@@ -824,6 +828,12 @@ $(document).ready(function() {
 		connected:			false,
 		reconnectTimer: null,
 		stopping: false,
+		summaryReady: false,
+		summaryTotal: 0,
+		summaryOnline: 0,
+		summaryOffline: 0,
+		summaryOnCall: 0,
+		summaryWaiting: 0,
 
 		init: function() {
 			for (var k in var_init['ESTADO_PANELES']) {
@@ -990,9 +1000,6 @@ $(document).ready(function() {
 				switch (obj.changetype) {
 				case 'create':
 					if (obj.objtype === 'queues') initialQueues.push(obj);
-					if(obj.objtype === 'phones'){
-						contarPhones(obj);
-					}
 					this.insertPBXObject(obj);
 					break;
 				case 'update':
@@ -1008,6 +1015,8 @@ $(document).ready(function() {
 				}
 			}
 			
+			if (respuesta.pbxchanges.length || !this.get('summaryReady')) this.updateSummary();
+
 			if (initialQueues.length) Ember.run.scheduleOnce('afterRender', null, function() {
                 renderInitialQueues(initialQueues);
             });
@@ -1022,6 +1031,35 @@ $(document).ready(function() {
 			return true;
 		},
 		
+        updateSummary: function() {
+            var total = 0;
+            var online = 0;
+            var onCall = 0;
+            var waiting = 0;
+            var panels = ['extensions', 'area1', 'area2', 'area3', 'area4', 'area5', 'area6', 'area7', 'area8', 'area9'];
+
+            panels.forEach(function(name) {
+                this.get(name).forEach(function(extension) {
+                    total++;
+                    if (extension.get('registered')) online++;
+                    if (extension.get('trunkstate') === 'Up') onCall++;
+                });
+            }, this);
+
+            this.get('queues').forEach(function(queue) {
+                waiting += queue.get('callers.length') || 0;
+            });
+
+            this.setProperties({
+                summaryTotal: total,
+                summaryOnline: online,
+                summaryOffline: total - online,
+                summaryOnCall: onCall,
+                summaryWaiting: waiting,
+                summaryReady: true
+            });
+        },
+
 		locateTargetController: function (obj) {
 			var controller;
 			
@@ -1746,7 +1784,22 @@ function actualizarUI(data) {
                 queueAgentsDiv.innerHTML = html;
             }
             const queueParameters = divConDataIDAttr.querySelector('.queueParameters');
-            if (queueParameters) {
+            const answeredStat = queueParameters && queueParameters.querySelector('[data-queue-stat="answered"]');
+            if (answeredStat) {
+                const abandonedStat = queueParameters.querySelector('[data-queue-stat="abandoned"]');
+                const rateStat = queueParameters.querySelector('[data-queue-stat="answer-rate"]');
+                const answered = Number(queueData.Completed);
+                const abandoned = Number(queueData.Abandoned);
+                const total = answered + abandoned;
+                const validAnswered = queueData.Completed != null && Number.isInteger(answered) && answered >= 0;
+                const validAbandoned = queueData.Abandoned != null && Number.isInteger(abandoned) && abandoned >= 0;
+
+                answeredStat.textContent = validAnswered ? answered : '–';
+                abandonedStat.textContent = validAbandoned ? abandoned : '–';
+                rateStat.textContent = validAnswered && validAbandoned && total > 0
+                    ? Math.round(answered / total * 100) + '%'
+                    : '–';
+            } else if (queueParameters) {
             	var html = '';
             	html += '<div>';
 							html += '<span class="answered" style="margin-right: 20px"><strong title="این اطلاعات هر ۵ دقیقه یک‌بار به‌روزرسانی می‌شوند..">Answered:</strong> (' + queueData.Completed + ')</span>';
@@ -1879,52 +1932,3 @@ function refreshQueueParameters(queue) {
         console.error('Error:', error);
     });
 }
-
-
-//////////////////////////////////////////// COUNT EXTENSIONS CONTROL ////////////////////////////////////////////////////////////////////////////
-
-
-var extensionCounts = {
-  totalExtensions: 0
-};
-
-function contarPhones(obj) {
-  extensionCounts.totalExtensions++;
-}
-
-function contarElementos() {
-  const extensionLists = document.querySelectorAll('#Extensions-List');
-  let conteoConActiveTotal = 0;
-  
-  extensionLists.forEach((extensionList) => {
-    if (extensionList) {
-      const elementos = extensionList.querySelectorAll('.pbxactive');
-      const conteoConActive = elementos.length;
-      conteoConActiveTotal += conteoConActive;
-    }
-  });
-
-  const conteoSinActiveTotal = extensionCounts.totalExtensions - conteoConActiveTotal;
-
-  // Llama a showPhonesCount con los conteos totales
-  showPhonesCount(conteoConActiveTotal, conteoSinActiveTotal);
-}
-
-function showPhonesCount(conteoConActive, conteoSinActive) {
-  // Obtener los elementos span por su clase
-  var spanRegistered = document.querySelector('.Count-Registered');
-  var spanNotRegistered = document.querySelector('.Count-NotRegistered');
-
-	  // Verificar si se encontraron los elementos
-	  if (spanRegistered && spanNotRegistered) {
-	    // Actualizar el contenido de los elementos span con los valores
-	    spanRegistered.textContent = conteoConActive;
-	    spanNotRegistered.textContent = conteoSinActive;
-
-	    //console.log(conteoConActive);
-	    //console.log(conteoSinActive);
-	  }
-}
-setInterval(() => {
-	contarElementos();
-}, 5000);

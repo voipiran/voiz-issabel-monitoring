@@ -357,9 +357,22 @@ function modificarReferenciasLibreriasJS($smarty, $module_name)
             unset($listaLibsJS_modulo[$k]);
         }
     }
+    // The desktop template and this script must use the same release.
+    $sDashboardScript = 'themes/default/js/javascript.js';
+    $sDashboardVersion = sha1_file(dirname(__FILE__) . '/' . $sDashboardScript);
+    if ($sDashboardVersion !== FALSE) {
+        foreach ($listaLibsJS_modulo as $k => $sHeader) {
+            $listaLibsJS_modulo[$k] = preg_replace(
+                '~themes/default/js/javascript\.js(?:\?[^"\x27\s<>]*)?~',
+                $sDashboardScript . '?v=' . $sDashboardVersion,
+                $sHeader
+            );
+        }
+    }
+
     array_unshift($listaLibsJS_modulo, $sEmberRef);
     array_unshift($listaLibsJS_modulo, $sHandleBarsRef);
-    
+
     $smarty->assign('HEADER_MODULES', implode("\n", $listaLibsJS_modulo));
 
     /* Se busca la referencia original al jQuery del framework, y se reemplaza

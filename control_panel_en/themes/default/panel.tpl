@@ -1,4 +1,605 @@
 
+<style type="text/css">
+{literal}
+#controlPanelApplication .pbxpanel { position: relative; }
+
+#controlPanelApplication .containerAll {
+  --panel-heading: #285447;
+  --panel-border: #c6d4d7;
+  --panel-ink: #263d47;
+  --panel-muted: #526975;
+  --panel-surface: #f1f5f5;
+  background: #f8faf9;
+}
+
+#controlPanelApplication .pbxpanel {
+  border-color: var(--panel-border);
+  background: var(--panel-surface);
+  box-shadow: 0 2px 6px rgba(38, 61, 71, 0.1);
+}
+
+#controlPanelApplication .operator-title-container,
+#controlPanelApplication .right-container .pbxpanel > dt {
+  border: 1px solid var(--panel-heading);
+  border-radius: 6px;
+  background: var(--panel-heading);
+  color: #fff;
+}
+
+#controlPanelApplication .ExtensionStyle.pbxactive,
+#controlPanelApplication .TrunkStyle.pbxactive {
+  border-color: #93bea7;
+  background: #e8f4ec;
+}
+
+#controlPanelApplication .TrunkStyle {
+  height: auto;
+  min-height: 58px;
+  vertical-align: top;
+  color: var(--panel-ink);
+}
+
+#controlPanelApplication .trunk-card-content {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) 22px;
+  align-items: start;
+  gap: 6px;
+}
+
+#controlPanelApplication .trunk-title {
+  display: block;
+  overflow: hidden;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#controlPanelApplication .trunk-icon,
+#controlPanelApplication .trunk-info-icon {
+  display: block;
+  object-fit: contain;
+}
+
+#controlPanelApplication .trunk-icon {
+  width: 22px;
+  height: 22px;
+}
+
+#controlPanelApplication .trunk-info-icon {
+  width: 16px;
+  height: 16px;
+  opacity: 0.8;
+}
+
+#controlPanelApplication .trunk-card-content > a:focus-visible > div {
+  display: block;
+}
+
+#controlPanelApplication .trunk-call {
+  display: flex;
+  gap: 5px;
+  direction: ltr !important;
+  color: var(--panel-muted);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+#controlPanelApplication .dashboard-status {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px 14px;
+}
+
+#controlPanelApplication .dashboard-connection {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 8px;
+  color: var(--panel-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+#controlPanelApplication .connection-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #a26b29;
+}
+
+#controlPanelApplication .connection-online {
+  background: #337454;
+}
+
+#controlPanelApplication .dashboard-summary {
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: center;
+  align-items: stretch;
+  width: 100%;
+  gap: 12px;
+}
+
+#controlPanelApplication .dashboard-stat {
+  --stat-ink: var(--panel-ink);
+  position: relative;
+  box-sizing: border-box;
+  flex: 1 1 144px;
+  min-width: 0;
+  max-width: 224px;
+  display: grid;
+  gap: 3px;
+  align-content: center;
+  min-height: 60px;
+  padding: 8px 38px 8px 12px;
+  padding-inline: 12px 38px;
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  background: #fff;
+}
+
+#controlPanelApplication .dashboard-stat strong {
+  color: var(--stat-ink);
+  font-size: 24px;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+#controlPanelApplication .dashboard-stat > .dashboard-stat-icon {
+  position: absolute;
+  inset-block-start: 10px;
+  inset-inline-end: 10px;
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  border-radius: 6px;
+  background: #edf3f2;
+  color: var(--stat-ink);
+  font-size: 13px;
+}
+
+#controlPanelApplication .dashboard-stat span {
+  color: var(--panel-muted);
+  font-size: 12px;
+}
+
+#controlPanelApplication .summary-online { --stat-ink: #2b684b; }
+#controlPanelApplication .summary-on-call { --stat-ink: #a13432; }
+#controlPanelApplication .summary-waiting { --stat-ink: #825221; }
+
+
+
+#controlPanelApplication .ExtensionStyle .extension-call-lines {
+  position: absolute;
+  top: 25px;
+  left: 12px;
+  right: 82px;
+  display: flex;
+  gap: 5px;
+  direction: ltr !important;
+}
+
+#controlPanelApplication .ExtensionStyle .extension-call-icons {
+  display: flex;
+  flex: 0 0 16px;
+  flex-direction: column;
+}
+
+#controlPanelApplication .ExtensionStyle .extension-call-icons img {
+  display: block;
+  flex: 0 0 16px;
+  width: 14px;
+  height: 16px;
+  opacity: 0.8;
+  object-fit: contain;
+}
+
+#controlPanelApplication .ExtensionStyle .extension-call-details {
+  flex: 1;
+  min-width: 0;
+  max-height: 32px;
+  overflow: hidden;
+  color: #244b68;
+  font-size: 12px;
+}
+
+#controlPanelApplication .ExtensionStyle .extension-call-details .monitor {
+  display: flex;
+  gap: 5px;
+  direction: ltr !important;
+  text-align: left !important;
+  line-height: 16px;
+}
+
+#controlPanelApplication .ExtensionStyle:is(.pbx-in-call, :has(.phone-icon img[src$="/icon_upPhone.png"])) {
+  background: #fff3f2;
+  border-color: #c73d3a;
+  box-shadow: inset 0 0 0 1px #c73d3a;
+}
+
+#controlPanelApplication .ExtensionStyle .phone-icon {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+}
+
+#controlPanelApplication .ExtensionStyle .phone-icon > img {
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  object-fit: contain;
+}
+
+#controlPanelApplication .ExtensionStyle .extension-info-icon {
+  width: 16px;
+  height: 16px;
+  opacity: 0.8;
+  object-fit: contain;
+}
+
+#controlPanelApplication .ExtensionStyle .mail-icon > a > img {
+  box-sizing: border-box;
+  width: 18px;
+  height: 14px;
+  padding: 0;
+  object-fit: contain;
+}
+
+#controlPanelApplication .extension-caller-id {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #233e55;
+  font-weight: 600;
+}
+
+#controlPanelApplication .extension-timer {
+  flex: 0 0 auto;
+  color: #425f73;
+  font-variant-numeric: tabular-nums;
+}
+
+#controlPanelApplication .QueueView-large {
+  box-sizing: border-box;
+  background: #fff;
+  border-color: #bdcdd5;
+}
+
+#controlPanelApplication .queue-card {
+  overflow: hidden;
+  border-radius: 8px;
+  background: #fff;
+}
+
+#controlPanelApplication .queue-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--panel-heading);
+  color: #fff;
+}
+
+#controlPanelApplication .queue-card-title {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-weight: 700;
+}
+
+#controlPanelApplication .queue-reset {
+  flex: 0 0 26px;
+  height: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 5px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+#controlPanelApplication .queue-reset:hover,
+#controlPanelApplication .queue-reset:focus-visible {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+#controlPanelApplication .queue-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(78px, 1fr));
+  gap: 6px;
+  padding: 8px;
+  background: #f3f7f6;
+}
+
+#controlPanelApplication .queue-metric {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 5px;
+  border-radius: 6px;
+  background: #fff;
+  color: #415765;
+  font-size: 11px;
+}
+
+#controlPanelApplication .queue-metric strong {
+  color: #245838;
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+#controlPanelApplication [data-queue-stat="abandoned"] {
+  color: #a13432;
+}
+
+#controlPanelApplication .queue-card-body {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 8px;
+  padding: 8px;
+  max-height: 160px;
+}
+
+#controlPanelApplication .queue-card-body .Queue-Agents,
+#controlPanelApplication .queue-waiting {
+  min-width: 0;
+  padding: 5px 7px;
+  border-radius: 6px;
+  background: #f5f8fa;
+  overflow-wrap: anywhere;
+}
+
+#controlPanelApplication .queue-waiting-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-weight: 700;
+}
+
+#controlPanelApplication .queue-waiting-count {
+  min-width: 18px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: #e4edf1;
+  color: #304b5a;
+  text-align: center;
+}
+
+#controlPanelApplication .queue-waiting-active {
+  background: #ffedc8;
+  color: #773900;
+}
+
+#controlPanelApplication .queue-waiting-caller,
+#controlPanelApplication .queue-waiting-empty {
+  padding-block: 4px;
+  font-size: 12px;
+}
+
+#controlPanelApplication .queue-waiting-empty {
+  color: #4b606c;
+}
+
+#controlPanelApplication .pbxpanel > .panel-fullscreen,
+#controlPanelApplication .pbxpanel > .panel-compact {
+  position: absolute;
+  inset-block-start: 8px;
+  inset-inline-end: 10px;
+  z-index: 3;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.15);
+  color: #fff;
+  text-align: center;
+  cursor: pointer;
+}
+
+#controlPanelApplication .pbxpanel > .panel-fullscreen:hover,
+#controlPanelApplication .pbxpanel > .panel-fullscreen:focus-visible,
+#controlPanelApplication .pbxpanel > .panel-compact:hover,
+#controlPanelApplication .pbxpanel > .panel-compact:focus-visible {
+  background: rgba(0, 0, 0, 0.35);
+}
+
+#controlPanelApplication .pbxpanel > .panel-fullscreen + dt {
+  padding-inline-end: 36px;
+}
+
+#controlPanelApplication .extension-card-label {
+  float: left;
+  width: 115px;
+  height: 100%;
+  padding-left: 4px;
+  text-align: left;
+}
+
+#controlPanelApplication .extension-card-heading {
+  float: left;
+  text-align: left;
+  font-weight: bold;
+  white-space: nowrap;
+  line-height: 1.4;
+}
+
+#controlPanelApplication .pbxpanel > .panel-compact {
+  inset-inline-end: 39px;
+}
+
+#controlPanelApplication .pbxpanel > .panel-compact[aria-pressed="true"] {
+  background: #fff;
+  color: #285447;
+}
+
+#controlPanelApplication .pbxpanel > .panel-compact ~ dt {
+  padding-inline-end: 66px;
+}
+
+#controlPanelApplication .extension-compact-name,
+#controlPanelApplication .queue-compact-count {
+  display: none;
+}
+
+#controlPanelApplication .panel-is-compact .sortablepanelview,
+#controlPanelApplication .panel-is-compact .queue-cards {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
+  align-content: start;
+  align-items: stretch;
+  gap: 10px;
+  padding: 3px;
+}
+
+#controlPanelApplication .panel-is-compact .queue-cards {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 176px), 1fr));
+}
+
+#controlPanelApplication .panel-is-compact .ExtensionStyle {
+  box-sizing: border-box;
+  display: block;
+  width: auto;
+  min-width: 0;
+  height: auto;
+  min-height: 36px;
+  margin: 0;
+  padding: 6px 8px;
+  border-radius: 6px;
+}
+
+#controlPanelApplication .panel-is-compact .extension-card-label {
+  float: none;
+  width: auto;
+  height: auto;
+  padding: 0;
+}
+
+#controlPanelApplication .panel-is-compact .extension-card-heading {
+  float: none;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-variant-numeric: tabular-nums;
+}
+
+#controlPanelApplication .panel-is-compact .extension-card-heading::before {
+  content: "";
+  flex: 0 0 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #8596a0;
+}
+
+#controlPanelApplication .panel-is-compact .pbxactive .extension-card-heading::before {
+  background: #337454;
+}
+
+#controlPanelApplication .panel-is-compact .ExtensionStyle:is(.pbx-in-call, :has(.phone-icon img[src$="/icon_upPhone.png"])) .extension-card-heading::before {
+  background: #c73d3a;
+}
+
+#controlPanelApplication .panel-is-compact .extension-compact-name,
+#controlPanelApplication .panel-is-compact .queue-name {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--panel-muted);
+  font-size: 11px;
+  font-weight: normal;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#controlPanelApplication .panel-is-compact .extension-call-lines:has(.monitor) {
+  position: static;
+  display: block;
+  margin-top: 2px;
+}
+
+#controlPanelApplication .panel-is-compact .extension-card-label > br,
+#controlPanelApplication .panel-is-compact .extension-card-info,
+#controlPanelApplication .panel-is-compact .extension-card-name,
+#controlPanelApplication .panel-is-compact .extension-card-clear,
+#controlPanelApplication .panel-is-compact .extension-call-lines,
+#controlPanelApplication .panel-is-compact .extension-call-icons,
+#controlPanelApplication .panel-is-compact .ExtensionStyle .phone-mail-container,
+#controlPanelApplication .panel-is-compact .queue-label,
+#controlPanelApplication .panel-is-compact .queue-name-separator,
+#controlPanelApplication .panel-is-compact .queue-reset,
+#controlPanelApplication .panel-is-compact .queue-card-body {
+  display: none;
+}
+
+#controlPanelApplication .panel-is-compact .QueueView-large {
+  box-sizing: border-box;
+  width: auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border-radius: 6px;
+}
+
+#controlPanelApplication .panel-is-compact .queue-card {
+  border-radius: 5px;
+}
+
+#controlPanelApplication .panel-is-compact .queue-card-header {
+  min-height: 32px;
+  padding: 4px 7px;
+  background: #fff;
+  color: #263d47;
+}
+
+#controlPanelApplication .panel-is-compact .queue-compact-count {
+  display: inline-flex;
+  font-size: 11px;
+}
+
+#controlPanelApplication .panel-is-compact .queue-metrics {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+}
+
+#controlPanelApplication .panel-is-compact .queue-metric {
+  gap: 0;
+  padding: 2px;
+  font-size: 10px;
+  text-align: center;
+}
+
+#controlPanelApplication .panel-is-compact .queue-metric strong {
+  font-size: 13px;
+}
+
+#controlPanelApplication .pbxpanel:fullscreen {
+  box-sizing: border-box;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 0;
+  overflow: auto;
+  resize: none;
+  border-radius: 0;
+}
+
+#controlPanelApplication .pbxpanel:fullscreen > .Extensions-List {
+  max-height: none;
+  overflow: visible;
+}
+
+#controlPanelApplication .pbxpanel:fullscreen > .ui-resizable-handle {
+  display: none !important;
+}
+{/literal}
+</style>
+
 <div id="controlPanelApplication">
 
 <style type="text/css">
@@ -14,82 +615,53 @@
 
 <script type="text/x-handlebars" data-template-name="desktop">
     <div class="containerAll">
-        <div class="statusbar">
-            <!-- TODO: i18n -->
-{literal}
-{{#if connected}}
-<div style="text-align: center; padding: 8px 0 10px; display: flex; justify-content: center; align-items: center; flex-direction: column;">
-    <span style="color: #2e7d32; font-weight: bold; font-size: 14px; margin-bottom: 6px; position: absolute; left: 30px; top: 147px;">
-        Connected
-    </span>
-
-        <div style="display: inline-flex; gap: 16px; align-items: center;">
-            
-            <!-- باکس فعال (سبز) -->
-            <div style="
-                min-width: 104px;
-                height: 64px;
-                background: #ffffff;
-                border-radius: 16px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                gap: 8px;
-                padding: 0 14px;
-                box-shadow: 0 3px 10px rgba(46,175,80,0.18);
-                border-bottom: 5px solid #27ae60;
-                font-weight: 600;
-            ">
-                <span style="font-size: 30px; color: #2e7d32; font-weight: 900;" class="Count-Registered"></span>
-                <span style="color: #2e7d32; font-size: 12px; white-space: nowrap;">
-                    Extensions Online
-                </span>
+        <div class="statusbar dashboard-status">
+            {literal}
+            <div class="dashboard-connection" role="status">
+                {{#if connected}}
+                    <span class="connection-dot connection-online" aria-hidden="true"></span>
+                    Connected
+                {{else}}
+                    <span class="connection-dot" aria-hidden="true"></span>
+                    Waiting for connection
+                {{/if}}
             </div>
-
-            <!-- باکس غیرفعال (قرمز) -->
-            <div style="
-                min-width: 104px;
-                height: 64px;
-                background: #ffffff;
-                border-radius: 16px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                gap: 8px;
-                padding: 0 14px;
-                box-shadow: 0 3px 10px rgba(244,67,54,0.18);
-                border-bottom: 5px solid #e74c3c;
-                font-weight: 600;
-            ">
-                <span style="font-size: 30px; color: #d32f2f; font-weight: 900;" class="Count-NotRegistered"></span>
-                <span style="color: #c62828; font-size: 12px; white-space: nowrap;">
-                    Extensions Offline
-                </span>
+            <div class="dashboard-summary">
+                <div class="dashboard-stat">
+                    <i class="fa fa-th-large dashboard-stat-icon" aria-hidden="true"></i>
+                    <strong>{{#if summaryReady}}{{summaryTotal}}{{else}}–{{/if}}</strong>
+                    <span>Total extensions</span>
+                </div>
+                <div class="dashboard-stat summary-online">
+                    <i class="fa fa-check-circle dashboard-stat-icon" aria-hidden="true"></i>
+                    <strong>{{#if summaryReady}}{{summaryOnline}}{{else}}–{{/if}}</strong>
+                    <span>Online extensions</span>
+                </div>
+                <div class="dashboard-stat">
+                    <i class="fa fa-minus-circle dashboard-stat-icon" aria-hidden="true"></i>
+                    <strong>{{#if summaryReady}}{{summaryOffline}}{{else}}–{{/if}}</strong>
+                    <span>Offline extensions</span>
+                </div>
+                <div class="dashboard-stat summary-on-call">
+                    <i class="fa fa-phone dashboard-stat-icon" aria-hidden="true"></i>
+                    <strong>{{#if summaryReady}}{{summaryOnCall}}{{else}}–{{/if}}</strong>
+                    <span>Extensions on call</span>
+                </div>
+                <div class="dashboard-stat summary-waiting">
+                    <i class="fa fa-clock-o dashboard-stat-icon" aria-hidden="true"></i>
+                    <strong>{{#if summaryReady}}{{summaryWaiting}}{{else}}–{{/if}}</strong>
+                    <span>Callers waiting</span>
+                </div>
             </div>
-
-        </div>
-    </div>
-{{else}}
-    <div style="text-align: left; padding: 12px 0;">
-        <span style="color: #e53935; font-weight: bold; font-size: 14px; animation: pulse 1.8s infinite; position: absolute; left: 30px; top: 147px;">
-              Connecting...
-        </span>
-    </div>
-{{/if}}
-
-<style>
-@keyframes pulse {
-    0%, 100% { opacity: 0.6; }
-    50% { opacity: 1; }
-}
-</style>
-{/literal}
+            {/literal}
         </div>
 <div class="left-container" id="left-container">
         {literal}{{#view App.BaseSortableView }}{/literal}
         {* La lista de las extensiones no asignadas a alguna de las áreas *}
         {literal}
             {{#view App.PBXPanelView controllerBinding="extensions" }}
+                <button type="button" class="panel-compact" title="Compact view" aria-label="Compact view" aria-pressed="false"><i class="fa fa-th" aria-hidden="true"></i></button>
+                <button type="button" class="panel-fullscreen" title="Toggle panel fullscreen" aria-label="Toggle panel fullscreen"><i class="fa fa-expand" aria-hidden="true"></i></button>
               <dt class="operator-title-container" id="operator-title-container">
                <i class="fa fa-phone" style="font-size:20px; padding-right:5px;"></i> {/literal}{$AREA_DESCR_EXTENSION}{literal} 
 
@@ -167,10 +739,12 @@
         {* La lista de las colas *}
             {literal}
                 {{#view App.PBXPanelView controllerBinding="queues" }}
+                    <button type="button" class="panel-compact" title="Compact view" aria-label="Compact view" aria-pressed="false"><i class="fa fa-th" aria-hidden="true"></i></button>
+                    <button type="button" class="panel-fullscreen" title="Toggle panel fullscreen" aria-label="Toggle panel fullscreen"><i class="fa fa-expand" aria-hidden="true"></i></button>
                     <dt>{{description}}</dt>
                     <dd>
                         {{#if finishedloading}}
-                            <div>
+                            <div class="queue-cards">
                                 {{#each }}
                                     {{view App.QueueView class="QueueView-large"}}
                                 {{else}}
@@ -186,6 +760,7 @@
         {* La lista de las conferencias *}
             {literal}
                 {{#view App.PBXPanelView controllerBinding="conferences" }}
+                    <button type="button" class="panel-fullscreen" title="Toggle panel fullscreen" aria-label="Toggle panel fullscreen"><i class="fa fa-expand" aria-hidden="true"></i></button>
                     <dt>{{description}}</dt>
                     <dd>
                         {{#if finishedloading}}
@@ -205,6 +780,7 @@
         {* La lista de los parqueos *}
             {literal}
                 {{#view App.PBXPanelView controllerBinding="parkinglots" }}
+                    <button type="button" class="panel-fullscreen" title="Toggle panel fullscreen" aria-label="Toggle panel fullscreen"><i class="fa fa-expand" aria-hidden="true"></i></button>
                     <dt>{{description}}</dt>
                     <dd>
                         {{#if finishedloading}}
@@ -231,13 +807,14 @@
         <div style="width:100%; float:left">
         {literal}
             {{#view App.PBXPanelView controllerBinding="iptrunks" }}
+                <button type="button" class="panel-fullscreen" title="Toggle panel fullscreen" aria-label="Toggle panel fullscreen"><i class="fa fa-expand" aria-hidden="true"></i></button>
                 <dt class="operator-title-container" id="operator-title-container";">
                     {/literal}{$AREA_DESCR_TRUNKSSIP}{literal}
                 </dt>
                 {{#if finishedloading}}
                     <div>
                         {{#each }}
-                            {{view App.IPTrunkView }}
+                            {{view App.IPTrunkView class="TrunkStyle"}}
                         {{else}}
                             <br/>
                         {{/each}}
@@ -258,7 +835,7 @@
                     {{#if finishedloading}}
                         <div>
                             {{#each }}
-                                {{view App.DAHDISpanView }}
+                                {{view App.DAHDISpanView class="TrunkStyle"}}
                             {{else}}
                                 <br/>
                             {{/each}}
@@ -278,9 +855,9 @@
 
   {* باکس های داخلی صف *}
 <script type="text/x-handlebars" data-template-name="extension">
-<div style="float:left; border: black solid 0px; z-index:2;">
+<div class="extension-card-info" style="float:left; border: black solid 0px; z-index:2;">
 <a class="pbxtooltip" href="#">
-     <img src="modules/{$module_name}/images/info.png"style="width:20px; height:20px; opacity:0.8;"/>
+     <img class="extension-info-icon" src="modules/{$module_name}/images/info.png" alt="" />
      <div>
      {literal}
      {{channel}} {{#if registered}} - ({{ip}}){{/if}}<br/>
@@ -296,26 +873,26 @@
      </div>
 </a>
 </div>
-<div style="float:left; width:115px; text-align:left; padding-left:4px; position:relative; height:100%; ">
+<div class="extension-card-label">
 {literal}
-<div style="float:left; text-align:left; font-weight:bold; white-space:nowrap; line-height:1.4;">
+<div class="extension-card-heading">
     <span style="color:#2c3e50;"><b>{{extension}}</b></span>
     {{#if view.truncatedDescription}}
-        <span style="margin-left:7px; color:#34495e;"><b>{{view.truncatedDescription}}</b></span>
+        <span class="extension-card-name" style="margin-left:7px; color:#34495e;"><b>{{view.truncatedDescription}}</b></span>
     {{/if}}
+    {{#if description}}<bdi class="extension-compact-name" dir="auto" {{bind-attr title=description}}>{{description}}</bdi>{{/if}}
 </div><br/>
 
-<div class="line-monitor" style="position:absolute; right:8px; top:55%; transform:translateY(-50%); white-space:nowrap; font-size:12px; line-height:1.3; text-align:right; display:flex; flex-direction:column; align-items:flex-start;">
-      <div><img src="modules/{/literal}{$module_name}{literal}/images/line.png" style="width:20px; height:20px; opacity:0.8;" /></div>
-      <div><img src="modules/{/literal}{$module_name}{literal}/images/line.png" style="width:20px; height:20px; opacity:0.8;" /></div>
-</div>
-
-
-
-<div class="RemoteExtension" style="position:absolute; left:28px; right:auto; top:55%; transform:translateY(-50%); white-space:nowrap; font-size:12px; line-height:1.3; text-align:left; display:flex; flex-direction:column; align-items:flex-start; margin-top:18px;">
-    {{#each active}}
-        <div class="monitor" title="{{Channel}}" style="text-align:left;">{{formatSince}}: {{remoteExten}}</div>
-    {{/each}}
+<div class="extension-call-lines">
+    <div class="extension-call-icons" aria-hidden="true">
+        <img src="modules/{/literal}{$module_name}{literal}/images/line.png" alt="" />
+        <img src="modules/{/literal}{$module_name}{literal}/images/line.png" alt="" />
+    </div>
+    <div class="extension-call-details">
+        {{#each active}}
+            <div class="monitor" title="{{Channel}}"><bdi class="extension-caller-id" dir="ltr">{{#if remoteExten}}{{remoteExten}}{{else}}–{{/if}}</bdi> <bdi class="extension-timer" dir="ltr">{{formatSince}}</bdi></div>
+        {{/each}}
+    </div>
 </div>
 {/literal}
 </div>
@@ -327,150 +904,134 @@
   {{#if unreadMail }}
   <div class="mail-icon" style="float:left; margin-left:4px;">
     <a class="pbxtooltip">
-      <img class="icon" src="modules/{/literal}{$module_name}{literal}/images/mail.png" style="width:23px; height:16px;" />
+      <img class="icon" src="modules/{/literal}{$module_name}{literal}/images/mail.png" />
       <div>{/literal}{$LBL_NEW}{literal}: {{NewMessages}}, {/literal}{$LBL_OLD}{literal}: {{OldMessages}}</div>
     </a>
   </div>
   {{/if}}
 </div>
 {/literal}
-{literal}<div style="clear:both;"></div>{/literal}
+{literal}<div class="extension-card-clear" style="clear:both;"></div>{/literal}
 </script>
 
 
 <script type="text/x-handlebars" data-template-name="iptrunk">
-<div style="float:left; border: black solid 0px;">
-    <a class="pbxtooltip" href="#">
-    <img src="modules/{$module_name}/images/info.png"/>
-    <div>
-        {literal}
-        {{channel}} {{#if registered}}({{ip}}){{/if}}<br/>
-        {{#if active}}
-        <ul>
-    {{#each active}}
-    <li>{{formatSince}}: {{CallerIDNum}}</li>
-    {{/each}}
-    </ul>
-    {{/if}}
-        {/literal}
-    </div>
-    </a>
-</div>
-<div style="float:left; width:115px; text-align:left; padding-left:4px;">
-    {literal}
-    <b>{{view.truncatedDescription}}</b><br/>
-    {{#each active}}
-    <span class="monitor">{{formatSince}}: {{CallerIDNum}}</span><br/>
-    {{/each}}
-    {/literal}
-</div>
-{literal}
-<div style="float: right; border: black solid 0px;">
-    <img class="icon" src="modules/{/literal}{$module_name}{literal}/images/icon_trunk2.png"/>
-</div>
-{/literal}
-</script>
-<script type="text/x-handlebars" data-template-name="dahdispan">
-<div style="float:left; border: black solid 0px;">
-    <a class="pbxtooltip" href="#">
-    <img src="modules/{$module_name}/images/info.png"/>
-    <div>
-        {literal}
-        DAHDI/{{span}}: {{formatChanRange}}<br/>
-        <!-- Mostrar los números de los canales en la alarma -->
-        {{#each chan}}<span {{bindAttr style="alarmstyle"}}>{{chan}}</span>{{/each}}
-       
-        <!-- Mostrar las llamadas activas no clasificadas en un canal canal -->
-        {{#if active}}
-        <ul>
+<div class="trunk-card-content">
+    <a class="pbxtooltip" href="#" aria-label="Trunk details">
+        <img class="trunk-info-icon" src="modules/{$module_name}/images/info.png" alt="" />
+        <div>
+            {literal}
+            {{channel}} {{#if registered}}({{ip}}){{/if}}<br/>
+            {{#if active}}
+            <ul>
         {{#each active}}
         <li>{{formatSince}}: {{CallerIDNum}}</li>
         {{/each}}
         </ul>
         {{/if}}
-        <!-- Mostrar las llamadas activas en cada canal -->
-        <ul>
-        {{#each chan}}
-            {{#if active }}
-            <li>{{chan}}:
-            {{#each active}}
-                {{formatSince}}: {{CallerIDNum}}
-            {{else}}
-                (idle)
-            {{/each}}
-            </li>
-            {{/if}}
+            {/literal}
+        </div>
+        </a>
+    <div>
+        {literal}
+        <bdi class="trunk-title" dir="ltr">{{description}}</bdi>
+        {{#each active}}
+            <div class="trunk-call">
+                <bdi class="extension-caller-id" dir="ltr">{{CallerIDNum}}</bdi>
+                <bdi class="extension-timer" dir="ltr">{{formatSince}}</bdi>
+            </div>
         {{/each}}
-        </ul>
         {/literal}
     </div>
-    </a>
+    <img class="trunk-icon" src="modules/{$module_name}/images/icon_trunk2.png" alt="" />
 </div>
-<div style="float:left; width:135px; text-align:left; padding-left:4px;">
-    {literal}
-    <b>DAHDI/{{span}}:</b> {{formatChanRange}}<br/>
-    {/literal}
-</div>
-<div style="float: right; border: black solid 0px;">
-    <img class="icon" src="modules/{$module_name}/images/icon_trunk2.png"/>
+</script>
+<script type="text/x-handlebars" data-template-name="dahdispan">
+<div class="trunk-card-content">
+    <a class="pbxtooltip" href="#" aria-label="Trunk details">
+        <img class="trunk-info-icon" src="modules/{$module_name}/images/info.png" alt="" />
+        <div>
+            {literal}
+            DAHDI/{{span}}: {{formatChanRange}}<br/>
+            <!-- Mostrar los números de los canales en la alarma -->
+            {{#each chan}}<span {{bindAttr style="alarmstyle"}}>{{chan}}</span>{{/each}}
+           
+            <!-- Mostrar las llamadas activas no clasificadas en un canal canal -->
+            {{#if active}}
+            <ul>
+            {{#each active}}
+            <li>{{formatSince}}: {{CallerIDNum}}</li>
+            {{/each}}
+            </ul>
+            {{/if}}
+            <!-- Mostrar las llamadas activas en cada canal -->
+            <ul>
+            {{#each chan}}
+                {{#if active }}
+                <li>{{chan}}:
+                {{#each active}}
+                    {{formatSince}}: {{CallerIDNum}}
+                {{else}}
+                    (idle)
+                {{/each}}
+                </li>
+                {{/if}}
+            {{/each}}
+            </ul>
+            {/literal}
+        </div>
+        </a>
+    <div>
+        {literal}
+        <bdi class="trunk-title" dir="ltr">DAHDI/{{span}}: {{formatChanRange}}</bdi>
+        {/literal}
+    </div>
+    <img class="trunk-icon" src="modules/{$module_name}/images/icon_trunk2.png" alt="" />
 </div>
 </script>
 
 <script type="text/x-handlebars" data-template-name="queue">
-    <div class="Queue-Container" style="border-radius:10px; overflow:hidden; box-shadow:0 4px 12px rgba(0,0,0,0.08); background:#fff; margin:8px 0;">
-        {literal}
-
-        <!-- هدر سبز ملایم و تمیز -->
-<div style="background:#27ae60; color:white; padding:10px 16px; text-align:right; font-weight:600; position:relative;">
-    Queue: {{extension}} 
-    <span style="margin-right:8px; opacity:0.9; font-size:13px;">({{view.truncatedDescription}})</span>
-
-    <i class="fa fa-refresh" title="بازنشانی آمار"
-       style="position:absolute; right:14px; top:11px; font-size:20px; cursor:pointer;"
-       onclick="refreshQueueParameters(this.offsetParent.offsetParent.dataset.idattr)"></i>
-</div>
-
-
-        <!-- آمار — ساده، تمیز و بزرگ -->
-        <div class="queueParameters" style="padding:14px 16px; background:#f9fdfa; display:flex; justify-content:space-around; border-bottom:1px solid #e8f5e9; font-size:14px;">
-            <div style="text-align:center;">
-                <div style="font-size:28px; font-weight:bold; color:#27ae60;">{{answered}}</div>
-                <div style="color:#16a085; margin-top:4px;">Answered: </div>
-            </div>
-            <div style="text-align:center;">
-                <div style="font-size:28px; font-weight:bold; color:#e74c3c;">{{abandoned}}</div>
-                <div style="color:#c0392b; margin-top:4px;">Abandoned: </div>
-            </div>
+    {literal}
+    <div class="Queue-Container queue-card">
+        <div class="queue-card-header">
+            <div class="queue-card-title"><span class="queue-label">Queue</span> <bdi dir="ltr">{{extension}}</bdi><span class="queue-name"><span class="queue-name-separator" aria-hidden="true"> · </span><bdi dir="auto">{{description}}</bdi></span></div>
+            <span class="queue-compact-count" title="Callers waiting">
+                {{#if callers.length}}
+                    <strong class="queue-waiting-count queue-waiting-active">{{callers.length}}</strong>
+                {{else}}
+                    <strong class="queue-waiting-count">0</strong>
+                {{/if}}
+            </span>
+            <button type="button" class="queue-reset" title="Reset queue statistics" aria-label="Reset queue statistics"
+                    onclick="refreshQueueParameters(this.closest('[data-idattr]').dataset.idattr)">
+                <i class="fa fa-refresh" aria-hidden="true"></i>
+            </button>
         </div>
-
-        <!-- اپراتورها و مشتریان — کاملاً تمیز و مرتب -->
-        <div class="Queue-Container-Agent-Client" style="display:flex;">
-            <div class="Queue-Agents" style="width:60%; background:#f9fdfa; padding:12px 14px;">
-                <div style="background:#e8f7ee; color:#27ae60; font-weight:bold; text-align:center; padding:6px 10px; border-radius:6px; margin-bottom:8px; font-size:13px;">
-                    Agents
+        <div class="queueParameters queue-metrics">
+            <div class="queue-metric"><strong data-queue-stat="answered">–</strong><span>Answered</span></div>
+            <div class="queue-metric"><strong data-queue-stat="abandoned">–</strong><span>Abandoned</span></div>
+            <div class="queue-metric"><strong data-queue-stat="answer-rate">–</strong><span>Answer rate</span></div>
+        </div>
+        <div class="Queue-Container-Agent-Client queue-card-body">
+            <div class="Queue-Agents"></div>
+            <div class="queue-waiting">
+                <div class="queue-waiting-heading">
+                    Waiting
+                    {{#if callers.length}}
+                        <strong class="queue-waiting-count queue-waiting-active">{{callers.length}}</strong>
+                    {{else}}
+                        <strong class="queue-waiting-count">0</strong>
+                    {{/if}}
                 </div>
-                {{#each agents}}
-                    {{view App.AgentView}}
+                {{#each callers}}
+                    <div class="queue-waiting-caller"><bdi dir="ltr">{{CallerIDNum}}</bdi></div>
+                {{else}}
+                    <div class="queue-waiting-empty">No callers waiting</div>
                 {{/each}}
             </div>
-
-            <div style="width:40%; background:#ffffff; padding:12px 10px;">
-                <div style="background:#e3f2fd; color:#2980b9; font-weight:bold; text-align:center; padding:6px 10px; border-radius:6px; margin-bottom:8px; font-size:13px;">
-                    Customers in Queue: <b style="color:#e67e22;">{{callers.length}}</b>
-                </div>
-                <div style="max-height:130px; overflow-y:auto;">
-                    {{#each callers}}
-                        <div style="background:#f8f9fa; padding:5px 8px; margin:4px 0; border-radius:5px; text-align:center; font-size:12.5px;">
-                            <img src="modules/{/literal}{$module_name}{literal}/images/clientes.png" style="width:14px; height:14px; vertical-align:middle; margin-left:5px;">
-                            {{CallerIDNum}}
-                        </div>
-                    {{/each}}
-                </div>
-            </div>
         </div>
-
-        {/literal}
     </div>
+    {/literal}
 </script>
 
 
@@ -556,6 +1117,34 @@
 
 <script type="text/javascript">
 var arrLang_main = {$ARRLANG_MAIN};
-var var_init = {$VAR_INIT}
+var var_init = {$VAR_INIT};
+{literal}
+(function () {
+    var root = document.getElementById('controlPanelApplication');
+    if (!root) return;
+
+    root.addEventListener('click', function (event) {
+        var button = event.target.closest('.panel-compact, .panel-fullscreen');
+        if (!button) return;
+
+        var panel = button.closest('.pbxpanel');
+        if (!panel) return;
+
+        if (button.classList.contains('panel-compact')) {
+            var compact = panel.classList.toggle('panel-is-compact');
+            button.setAttribute('aria-pressed', String(compact));
+            return;
+        }
+        if (!document.fullscreenEnabled) return;
+
+        var fullscreen = document.fullscreenElement === panel
+            ? document.exitFullscreen()
+            : panel.requestFullscreen();
+        fullscreen.catch(function (error) {
+            console.warn('Could not toggle panel fullscreen:', error);
+        });
+    });
+})();
+{/literal}
 </script>
 
