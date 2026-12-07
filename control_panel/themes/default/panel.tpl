@@ -868,75 +868,39 @@ img.extension-drag-preview {
             {{/view}}
         {/literal}
         {literal}{{/view}}{/literal}{* App.BaseSortableView *}
-                {literal}{{#view App.FAQView class="extension-groups"}}{/literal}
-        {literal}{{#view App.BaseSortableView }}{/literal}
-        {* La lista de las extensiones asignadas al área 1 *}
-            {literal}
-                {{#view App.PBXPanelView controllerBinding="area1" }}
-                    {{view App.EditableTitleView class="operator-title-container area-heading"}}
-                    <dd>
-                    <div class="Extensions-List" id="Extensions-List">
-                        {{#if finishedloading}}
-                            {{#view App.SortablePanelView }}
-                                {{#each }}
-                                    {{view App.ExtensionView}}
-                                {{else}}
-                                    <br/>
-                                {{/each}}
-                                {{/view}}
-                            {{else}}
-                            <img class="icon" src="modules/{/literal}{$module_name}{literal}/images/loading.gif"/>
-                        {{/if}}
-                    </div>
-                    </dd>
-                {{/view}}
-            {/literal}
-        {* La lista de las extensiones asignadas al área 2 *}
                 {literal}
-                {{#view App.PBXPanelView controllerBinding="area2" }}
-                    {{view App.EditableTitleView class="operator-title-container area-heading"}}
-                    <dd>
-                    <div class="Extensions-List" id="Extensions-List">
-                        {{#if finishedloading}}
-                            {{#view App.SortablePanelView }}
-                                {{#each }}
-                                    {{view App.ExtensionView}}
+        {{#view App.FAQView class="extension-groups"}}
+            {{#view App.BaseSortableView}}
+                {{#each areaPanel in areaPanels}}
+                    {{#view App.PBXPanelView controllerBinding="areaPanel"}}
+                        {{view App.EditableTitleView class="operator-title-container area-heading"}}
+                        <dd>
+                            <div class="Extensions-List">
+                                {{#if finishedloading}}
+                                    {{#view App.SortablePanelView}}
+                                        {{#each}}
+                                            {{view App.ExtensionView}}
+                                        {{else}}
+                                            <br />
+                                        {{/each}}
+                                    {{/view}}
                                 {{else}}
-                                    <br/>
-                                {{/each}}
-                                {{/view}}
-                            {{else}}
-                            <img class="icon" src="modules/{/literal}{$module_name}{literal}/images/loading.gif"/>
-                        {{/if}}
-                    </div>
-                    </dd>
-                {{/view}}
-            {/literal}
-
-			        {* La lista de las extensiones asignadas al área 3 *}
-                {literal}
-                {{#view App.PBXPanelView controllerBinding="area3" }}
-                    {{view App.EditableTitleView class="operator-title-container area-heading"}}
-                    <dd>
-                    <div class="Extensions-List" id="Extensions-List">
-                        {{#if finishedloading}}
-                            {{#view App.SortablePanelView }}
-                                {{#each }}
-                                    {{view App.ExtensionView}}
-                                {{else}}
-                                    <br/>
-                                {{/each}}
-                                {{/view}}
-                            {{else}}
-                            <img class="icon" src="modules/{/literal}{$module_name}{literal}/images/loading.gif"/>
-                        {{/if}}
-                    </div>
-                    </dd>
-                {{/view}}
-            {/literal}
-
-        {literal}{{/view }}{/literal} {* App.BaseSortableView *}
-        {literal}{{/view}}{/literal} {* App.FAQView *}
+                                    <img class="icon" src="modules/{/literal}{$module_name}{literal}/images/loading.gif" alt="" />
+                                {{/if}}
+                            </div>
+                        </dd>
+                    {{/view}}
+                {{/each}}
+            {{/view}}
+        {{/view}}
+        {{#if canAddExtensionArea}}
+            <div class="area-add-toolbar">
+                <button type="button" class="area-add-button" {{action "addExtensionArea"}}>
+                    <i class="fa fa-plus" aria-hidden="true"></i> Add area
+                </button>
+            </div>
+        {{/if}}
+        {/literal}
 
         </div>
 

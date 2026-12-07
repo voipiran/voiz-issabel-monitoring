@@ -485,6 +485,14 @@ $(document).ready(function() {
 		parentcontroller:	null,	// Controlador del desktop
 		finishedloading:	false,
 		
+        areaNumber: 0,
+        isAreaHidden: function() {
+            var number = this.get('areaNumber');
+            if (!number || number <= this.get('parentcontroller.visibleAreaLimit')) return false;
+            var description = this.get('description');
+            return this.get('length') === 0 && (!description || description === 'Area ' + number);
+        }.property('areaNumber', 'description', 'length', 'parentcontroller.visibleAreaLimit'),
+
 		editing: false,
 		
 		actions: {
@@ -558,6 +566,7 @@ $(document).ready(function() {
 		},
      
 		classNames: ['pbxpanel'],
+        classNameBindings: ['controller.isAreaHidden:area-hidden'],
         didInsertElement: function() {
             this._super();
             var search = this.$('.extension-search');
@@ -972,6 +981,35 @@ $(document).ready(function() {
 		summaryOnCall: 0,
 		summaryWaiting: 0,
 
+        areaPanels: null,
+        visibleAreaLimit: 1,
+
+        areaLayoutKey: function() {
+            return 'issabel-call-monitoring:' + window.location.pathname + ':extension-areas';
+        },
+
+        canAddExtensionArea: function() {
+            return (this.get('areaPanels') || []).some(function(panel) {
+                return panel.get('isAreaHidden');
+            });
+        }.property('areaPanels.@each.isAreaHidden'),
+
+        actions: {
+            addExtensionArea: function() {
+                var next = this.get('areaPanels').find(function(panel) {
+                    return panel.get('isAreaHidden');
+                });
+                if (!next) return;
+                var number = next.get('areaNumber');
+                this.set('visibleAreaLimit', number);
+                try {
+                    window.localStorage.setItem(this.areaLayoutKey(), String(number));
+                } catch (error) {
+                    // The newly opened area stays visible for this visit.
+                }
+            }
+        },
+
 		init: function() {
 			for (var k in var_init['ESTADO_PANELES']) {
 				var_init['ESTADO_PANELES'][k]['parentcontroller'] = this;
@@ -993,15 +1031,22 @@ $(document).ready(function() {
 			var_init['ESTADO_PANELES']['Trunks']['typedclass'] = App.DAHDISpan;
 			
 			this.extensions = App.PBXPanelController.create(var_init['ESTADO_PANELES']['Extension']);
-			this.area1 = App.PBXPanelController.create(var_init['ESTADO_PANELES']['Area1']);
-			this.area2 = App.PBXPanelController.create(var_init['ESTADO_PANELES']['Area2']);
-			this.area3 = App.PBXPanelController.create(var_init['ESTADO_PANELES']['Area3']);
-			this.area4 = App.PBXPanelController.create(var_init['ESTADO_PANELES']['Area4']);
-			this.area5 = App.PBXPanelController.create(var_init['ESTADO_PANELES']['Area5']);
-			this.area6 = App.PBXPanelController.create(var_init['ESTADO_PANELES']['Area6']);
-			this.area7 = App.PBXPanelController.create(var_init['ESTADO_PANELES']['Area7']);
-			this.area8 = App.PBXPanelController.create(var_init['ESTADO_PANELES']['Area8']);
-			this.area9 = App.PBXPanelController.create(var_init['ESTADO_PANELES']['Area9']);
+            var areas = [];
+            for (var number = 1; number <= 9; number++) {
+                var area = App.PBXPanelController.create(var_init['ESTADO_PANELES']['Area' + number]);
+                area.set('areaNumber', number);
+                this.set('area' + number, area);
+                areas.push(area);
+            }
+            this.set('areaPanels', Ember.A(areas));
+            try {
+                var saved = Number(window.localStorage.getItem(this.areaLayoutKey()));
+                if (saved >= 1 && saved <= areas.length && saved % 1 === 0) {
+                    this.set('visibleAreaLimit', saved);
+                }
+            } catch (error) {
+                // Storage can be disabled. Keep the default area visible.
+            }
 			this.queues = App.PBXPanelController.create(var_init['ESTADO_PANELES']['Queues']);
 			this.conferences = App.PBXPanelController.create(var_init['ESTADO_PANELES']['Conferences']);
 			this.parkinglots = App.PBXPanelController.create(var_init['ESTADO_PANELES']['Parkinglots']);
@@ -1345,7 +1390,7 @@ $(document).ready(function() {
 
 			var panelGroups = {
 				'left': [this.extensions, this.iptrunks, this.dahdi],
-				'right': [this.area1, this.area2, this.area3, this.queues, this.conferences, this.parkinglots]
+				'right': this.get('areaPanels').concat([this.queues, this.conferences, this.parkinglots])
 			};
 			var pgroup = null;
 

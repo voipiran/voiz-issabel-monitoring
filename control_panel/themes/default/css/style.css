@@ -58,6 +58,33 @@
   color: #2c3e50;
   font-size: 15px;
 }
+#controlPanelApplication .pbxpanel.area-hidden {
+  display: none;
+}
+
+#controlPanelApplication .area-add-toolbar {
+  display: flex;
+  padding: 3px 0 8px;
+}
+
+#controlPanelApplication .area-add-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border: 1px solid var(--panel-border, #c6d4d7);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--panel-heading, #285447);
+  cursor: pointer;
+}
+
+#controlPanelApplication .area-add-button:hover,
+#controlPanelApplication .area-add-button:focus-visible {
+  border-color: var(--panel-heading, #285447);
+  background: var(--panel-surface, #f1f5f5);
+}
+
 .pbxpanel h1 { font-size: 24px; font-weight: bold; margin: 10px 0; color: #2c3e50; }
 .pbxpanel h2 { font-size: 20px; font-weight: bold; margin: 8px 0; color: #34495e; }
 .pbxpanel p { font-size: 16px; margin: 6px 0; color: #555; }
