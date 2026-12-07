@@ -468,7 +468,7 @@ $(document).ready(function() {
 			var since = this.get('Since');
 			var timeout = this.get('Timeout');
 			if (since == null || timeout == null) return '???';
-			return formatoMilisegundo(((since + timeout) * 1000 - App.ticks.get('tick500')));
+			return formatoMilisegundo(Math.max(0, (Number(since) + Number(timeout)) * 1000 - App.ticks.get('tick500')));
 		}.property('Since', 'Timeout', 'App.ticks.tick500')
 	});
 	
@@ -624,6 +624,35 @@ $(document).ready(function() {
 			return s;
 		}.property('controller.width', 'controller.height', 'controller.color')
 	});
+    App.ParkingPanelController = App.PBXPanelController.extend({
+        parkedCount: function() {
+            return this.reduce(function(count, slot) {
+                return count + (slot.get('Channel') ? 1 : 0);
+            }, 0);
+        }.property('@each.Channel')
+    });
+
+    App.ParkingPanelView = App.PBXPanelView.extend({
+        classNames: ['parking-panel'],
+        uiType: [],
+        uiOptions: [],
+        uiEvents: [],
+        lastOccupied: null,
+
+        didInsertElement: function() {
+            this._super();
+            this.syncParkingDisclosure();
+        },
+
+        syncParkingDisclosure: function() {
+            var occupied = this.get('controller.parkedCount') > 0;
+            var details = this.$('.parking-disclosure');
+            if (!details || !details.length || this.lastOccupied === occupied) return;
+            this.lastOccupied = occupied;
+            details.prop('open', occupied);
+        }.observes('controller.parkedCount')
+    });
+
 	App.EditableTitleView = Ember.View.extend({
 		tagName: 'dt',
 		templateName: 'editable-title'
@@ -1049,7 +1078,7 @@ $(document).ready(function() {
             }
 			this.queues = App.PBXPanelController.create(var_init['ESTADO_PANELES']['Queues']);
 			this.conferences = App.PBXPanelController.create(var_init['ESTADO_PANELES']['Conferences']);
-			this.parkinglots = App.PBXPanelController.create(var_init['ESTADO_PANELES']['Parkinglots']);
+			this.parkinglots = App.ParkingPanelController.create(var_init['ESTADO_PANELES']['Parkinglots']);
 			this.dahdi = App.PBXPanelController.create(var_init['ESTADO_PANELES']['Trunks']);
 			this.iptrunks = App.PBXPanelController.create(var_init['ESTADO_PANELES']['TrunksSIP']);
 			

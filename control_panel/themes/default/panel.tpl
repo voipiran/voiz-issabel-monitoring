@@ -951,22 +951,25 @@ img.extension-drag-preview {
             {/literal}<br>
         {* La lista de los parqueos *}
             {literal}
-                {{#view App.PBXPanelView controllerBinding="parkinglots" }}
+                {{#view App.ParkingPanelView controllerBinding="parkinglots"}}
                     <button type="button" class="panel-fullscreen" title="Toggle panel fullscreen" aria-label="Toggle panel fullscreen"><i class="fa fa-expand" aria-hidden="true"></i></button>
-                    <dt>{{description}}</dt>
-                    <dd>
+                    <details class="parking-disclosure">
+                        <summary class="parking-summary">
+                            <span>{{description}}</span>
+                            <bdi class="parking-count" dir="ltr">{{parkedCount}}</bdi>
+                        </summary>
                         {{#if finishedloading}}
                             <div class="parkinglots-list">
-                                {{#each }}
-                                    {{view App.ParkinglotView class="ParkinglotView-large"}}
+                                {{#each}}
+                                    {{view App.ParkinglotView class="parking-row"}}
                                 {{else}}
-                                    <br/>
+                                    <span class="parking-empty">No parking slots configured.</span>
                                 {{/each}}
                             </div>
-                    {{else}}
-                        <img class="icon" src="modules/{/literal}{$module_name}{literal}/images/loading.gif"/>
-                    {{/if}}
-                    </dd>
+                        {{else}}
+                            <img class="icon" src="modules/{/literal}{$module_name}{literal}/images/loading.gif" alt="" />
+                        {{/if}}
+                    </details>
                 {{/view}}
             {/literal}
          {literal}{{/view }}{/literal} {* App.BaseSortableView *}
@@ -1248,27 +1251,20 @@ img.extension-drag-preview {
 </div>
 </script>
 <script type="text/x-handlebars" data-template-name="parkinglot">
-<div style="float:left; border: black solid 0px;">
-<a class="pbxtooltip" href="#">
-<img src="modules/{$module_name}/images/info.png"/>
-<div>
 {literal}
-{{extension}}
+<div class="parking-row-content">
+    <strong>Slot <bdi dir="ltr">{{extension}}</bdi></strong>
+    {{#if Channel}}
+        <div class="parking-call-info">
+            <bdi dir="ltr">{{shortchannel}}</bdi>
+            <bdi dir="ltr" title="Time remaining">{{formatTimeout}}</bdi>
+        </div>
+    {{else}}
+        <span class="parking-slot-free">Free</span>
+    {{/if}}
+    {{view App.DroppableIconView icon="{/literal}modules/{$module_name}/images/parking.png{literal}"}}
+</div>
 {/literal}
-</div>
-</a>
-</div>
-<div style="float:left; width:135px; text-align:left; padding-left:4px;">
-{literal}
-<b>{/literal}{$LBL_PARKED}{literal} ({{extension}})</b><br/>
-{{#if shortchannel }}
-<span class="monitor">{{shortchannel}}: {{formatTimeout}}</span><br/>
-{{/if}}
-{/literal}
-</div>
-<div style="float: right; border: black solid 0px;">
-{literal}{{view App.DroppableIconView icon="{/literal}modules/{$module_name}/images/parking.png{literal}" }}{/literal}
-</div>
 </script>
 <script type="text/x-handlebars" data-template-name="editable-title">
 {literal}

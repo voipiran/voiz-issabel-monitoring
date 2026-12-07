@@ -157,6 +157,102 @@
   border-radius: 3px;
 }
 
+#controlPanelApplication .pbxpanel.parking-panel {
+  min-height: 0;
+  height: auto !important;
+}
+
+#controlPanelApplication .parking-panel:not(:has(.parking-disclosure[open])) > .panel-fullscreen {
+  display: none;
+}
+
+#controlPanelApplication .parking-summary {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 29px;
+  padding-inline: 8px;
+  border-radius: 6px;
+  background: var(--panel-heading, #285447);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  list-style: none;
+  cursor: pointer;
+}
+
+#controlPanelApplication .parking-summary::-webkit-details-marker {
+  display: none;
+}
+
+#controlPanelApplication .parking-summary::after {
+  content: "";
+  margin-inline-start: auto;
+  width: 7px;
+  height: 7px;
+  border-inline-end: 1px solid currentColor;
+  border-block-end: 1px solid currentColor;
+  transform: rotate(45deg);
+}
+
+#controlPanelApplication .parking-disclosure[open] > .parking-summary {
+  padding-inline-end: 42px;
+}
+
+#controlPanelApplication .parking-disclosure[open] > .parking-summary::after {
+  transform: rotate(225deg);
+}
+
+#controlPanelApplication .parking-count {
+  min-width: 20px;
+  padding-inline: 5px;
+  border-radius: 4px;
+  background: rgba(255,255,255,0.16);
+  text-align: center;
+}
+
+#controlPanelApplication .parking-row {
+  display: block;
+  width: auto;
+  height: auto;
+  margin: 4px 0;
+  border-radius: 6px;
+  background: #fff;
+}
+
+#controlPanelApplication .parking-row:has(.parking-call-info) {
+  border-color: #93bea7;
+  background: #e8f4ec;
+}
+
+#controlPanelApplication .parking-row-content {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px 8px;
+  white-space: normal;
+}
+
+#controlPanelApplication .parking-row-content > img {
+  width: 17px;
+  height: 17px;
+  margin-inline-start: auto;
+  padding: 0;
+  object-fit: contain;
+}
+
+#controlPanelApplication .parking-call-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+#controlPanelApplication :is(.parking-empty, .parking-slot-free) {
+  color: var(--panel-muted, #526975);
+  font-size: 12px;
+}
+
 .parkinglots-list {
   max-height: 205px;
   overflow-y: auto;
