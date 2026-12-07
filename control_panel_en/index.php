@@ -161,12 +161,31 @@ function handleJSON_pbxSnapshot($smarty, $module_name, $local_templates_dir)
     session_write_close();
     Header('Content-Type: application/json');
     Header('Cache-Control: no-store');
-    require_once "modules/$module_name/libs/paloControlPanelStatus.class.php";
-    $panel = new paloControlPanelStatus(TRUE);
+    $panel = NULL;
+    $failure = NULL;
     try {
+        require_once "modules/$module_name/libs/paloControlPanelStatus.class.php";
+        $panel = new paloControlPanelStatus(TRUE);
         $response = $panel->snapshot();
-    } finally {
-        $panel->shutdown();
+    } catch (Exception $e) {
+        $failure = $e;
+    } catch (Error $e) {
+        $failure = $e;
+    }
+
+    if ($panel !== NULL) {
+        try {
+            $panel->shutdown();
+        } catch (Exception $e) {
+            error_log('Call Monitoring snapshot cleanup: ' . $e);
+        } catch (Error $e) {
+            error_log('Call Monitoring snapshot cleanup: ' . $e);
+        }
+    }
+
+    if ($failure !== NULL) {
+        error_log('Call Monitoring snapshot: ' . $failure);
+        $response = array('error' => 'Unable to load the current PBX state.', 'pbxchanges' => array());
     }
     $json = new Services_JSON();
     return $json->encode($response);

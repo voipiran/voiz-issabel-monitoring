@@ -1025,12 +1025,18 @@ $(document).ready(function() {
             this.longPoll = request;
             request.done(function(response) {
                 if (this.stopping) return;
-                verificar_error_session(response);
-                if (response.error || !response.snapshot || !Array.isArray(response.pbxchanges)) {
+                if (response) verificar_error_session(response);
+                if (!response || response.error || !response.snapshot || !Array.isArray(response.pbxchanges)) {
                     this.set('connected', false);
                     return;
                 }
-                this.manejarRespuestaSnapshot(response);
+                try {
+                    this.manejarRespuestaSnapshot(response);
+                } catch (error) {
+                    console.error('Could not apply PBX snapshot:', error);
+                    this.set('connected', false);
+                    return;
+                }
                 succeeded = true;
                 this.setProperties({
                     connected: true,
