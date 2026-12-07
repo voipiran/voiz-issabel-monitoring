@@ -251,7 +251,7 @@ div.statusbar {
 }
 
 /* Responsive Media Queries (بدون تغییر) */
-:where(#controlPanelApplication[dir="ltr"]) .pbxelement { width: 240px; }
+:where(#controlPanelApplication[dir="ltr"]) :is(.ExtensionStyle, .TrunkStyle) { width: 240px; }
 :where(#controlPanelApplication[dir="ltr"]) .Extensions-List { max-height: 500px; }
 :where(#controlPanelApplication[dir="ltr"]) .parkinglots-list { max-height: 400px; }
 :where(#controlPanelApplication[dir="ltr"]) .left-container { float: left; min-width: 0; }

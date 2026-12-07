@@ -294,14 +294,23 @@
   font-variant-numeric: tabular-nums;
 }
 
+#controlPanelApplication .right-container .pbxpanel > dd {
+  margin-inline: 0;
+}
+
 #controlPanelApplication .QueueView-large {
+  display: block;
   box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin-inline: 0;
   background: #fff;
   border-color: #bdcdd5;
 }
 
 #controlPanelApplication .queue-card {
   overflow: hidden;
+  white-space: normal;
   border-radius: 8px;
   background: #fff;
 }
@@ -317,14 +326,17 @@
 }
 
 #controlPanelApplication .queue-card-title {
+  flex: 1;
   min-width: 0;
   overflow-wrap: anywhere;
   font-weight: 700;
 }
 
 #controlPanelApplication .queue-reset {
-  flex: 0 0 26px;
+  box-sizing: border-box;
+  flex: 0 0 32px;
   height: 26px;
+  padding: 0;
   border: 1px solid rgba(255, 255, 255, 0.6);
   border-radius: 5px;
   background: transparent;
