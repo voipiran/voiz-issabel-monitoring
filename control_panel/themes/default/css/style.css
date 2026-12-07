@@ -115,6 +115,10 @@
   color: var(--panel-ink);
 }
 
+#controlPanelApplication[dir="ltr"] .ExtensionStyle:not(:has(.mail-icon)) .extension-call-lines {
+  right: 62px;
+}
+
 #controlPanelApplication a.pbxtooltip > div {
   border-color: var(--panel-border);
   background: var(--panel-card);
@@ -337,7 +341,7 @@
   margin-inline-start: auto;
   width: 7px;
   height: 7px;
-  border-inline-end: 1px solid currentColor;
+  border-right: 1px solid currentColor;
   border-block-end: 1px solid currentColor;
   transform: rotate(225deg);
 }
@@ -411,7 +415,7 @@
   margin-inline-start: auto;
   width: 7px;
   height: 7px;
-  border-inline-end: 1px solid currentColor;
+  border-right: 1px solid currentColor;
   border-block-end: 1px solid currentColor;
   transform: rotate(45deg);
 }
