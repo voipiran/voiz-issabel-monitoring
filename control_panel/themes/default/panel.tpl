@@ -129,23 +129,24 @@
 
 #controlPanelApplication .dashboard-stat {
   --stat-ink: var(--panel-ink);
-  position: relative;
   box-sizing: border-box;
   flex: 1 1 144px;
   min-width: 0;
   max-width: 224px;
   display: grid;
-  gap: 3px;
+  grid-template-columns: minmax(0, 1fr) 23px;
+  gap: 3px 8px;
   align-content: center;
   min-height: 60px;
-  padding: 8px 38px 8px 12px;
-  padding-inline: 12px 38px;
+  padding: 8px 12px;
   border: 1px solid var(--panel-border);
   border-radius: 8px;
   background: #fff;
 }
 
-#controlPanelApplication .dashboard-stat strong {
+#controlPanelApplication .dashboard-stat > strong {
+  grid-column: 1;
+  grid-row: 1;
   color: var(--stat-ink);
   font-size: 24px;
   line-height: 1.15;
@@ -153,9 +154,9 @@
 }
 
 #controlPanelApplication .dashboard-stat > .dashboard-stat-icon {
-  position: absolute;
-  inset-block-start: 10px;
-  inset-inline-end: 10px;
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: start;
   display: grid;
   place-items: center;
   width: 23px;
@@ -166,7 +167,9 @@
   font-size: 13px;
 }
 
-#controlPanelApplication .dashboard-stat span {
+#controlPanelApplication .dashboard-stat > span {
+  grid-column: 1;
+  grid-row: 2;
   color: var(--panel-muted);
   font-size: 12px;
 }
