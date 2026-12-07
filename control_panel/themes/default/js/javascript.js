@@ -1083,6 +1083,8 @@ $(document).ready(function() {
 			this.iptrunks = App.PBXPanelController.create(var_init['ESTADO_PANELES']['TrunksSIP']);
 			
 			setTimeout(this.pbxStatus.bind(this), 1);
+            this.onVisibilityChange = this.pbxStatus_visibilityChanged.bind(this);
+            document.addEventListener('visibilitychange', this.onVisibilityChange);
 			$(window).unload(this.pbxStatus_shutdown.bind(this));
 			
 			// Esta variable puede usarse para localizar el resto de objetos en debug
@@ -1129,14 +1131,22 @@ $(document).ready(function() {
             request.always(function() {
                 this.longPoll = null;
                 if (!this.stopping) {
-                    var delay = succeeded ? Math.max(0, 1000 - (Date.now() - started)) : 3000;
+                    var interval = document.hidden ? 5000 : 1000;
+                    var delay = succeeded ? Math.max(0, interval - (Date.now() - started)) : Math.max(3000, interval);
                     this.reconnectTimer = setTimeout(this.pbxStatus.bind(this), delay);
                 }
             }.bind(this));
         },
 
+        pbxStatus_visibilityChanged: function() {
+            if (document.hidden || this.stopping || this.longPoll != null) return;
+            clearTimeout(this.reconnectTimer);
+            this.pbxStatus();
+        },
+
         pbxStatus_shutdown: function() {
             this.stopping = true;
+            document.removeEventListener('visibilitychange', this.onVisibilityChange);
             clearTimeout(this.reconnectTimer);
             if (this.longPoll != null) this.longPoll.abort();
             this.longPoll = null;

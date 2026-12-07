@@ -34,13 +34,16 @@ function _moduleContent(&$smarty, $module_name)
     require_once "modules/$module_name/libs/paloControlPanelUtils.class.php";
 
 
-    load_language_module($module_name);
-
     global $arrConf;
     global $arrConfModule;
     $arrConf = array_merge($arrConf,$arrConfModule);
 
+    // Snapshot polling does not render a page or initialize its design schema.
+    if (isset($_REQUEST['action']) && $_REQUEST['action'] === 'pbxSnapshot') {
+        return handleJSON_pbxSnapshot($smarty, $module_name, NULL);
+    }
 
+    load_language_module($module_name);
 
     //folder path for custom templates
     $base_dir = dirname($_SERVER['SCRIPT_FILENAME']);

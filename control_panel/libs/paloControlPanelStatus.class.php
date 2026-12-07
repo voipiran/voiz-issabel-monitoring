@@ -526,12 +526,13 @@ class paloControlPanelStatus extends paloInterfaceSSE
         $this->_enumsInProgress++;
 
         // Obtener la información de todas las colas activas
-        $r = $this->_ami->QueueStatus($this->_actionid);
-        if (isset($r['Response']) && $r['Response'] == 'Success') {
+        if (count($this->_internalState['queues'])) {
+            $r = $this->_ami->QueueStatus($this->_actionid);
+            if (!isset($r['Response']) || $r['Response'] != 'Success') {
+                $this->_errMsg = 'Unable to read the current queue snapshot from Asterisk.';
+                return FALSE;
+            }
             $this->_enumsInProgress++;
-        } elseif (count($this->_internalState['queues'])) {
-            $this->_errMsg = 'Unable to read the current queue snapshot from Asterisk.';
-            return FALSE;
         }
 
         // Obtener la información de todas las conferencias activas

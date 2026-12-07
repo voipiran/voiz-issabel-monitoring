@@ -49,4 +49,14 @@ Open **PBX → Call Monitoring**. The first visit opens in English. Use **فار
 
 To upgrade, back up the existing module and run the new installer. It preserves `libs/config.php`.
 
+## Changelog
+
+### v1.2
+
+- Unified English LTR and Persian RTL installation with a language switch in the dashboard.
+- Added extension search and status filters, on-demand groups, and drag-to-call.
+- Added queue wait times and answer rates, compact and fullscreen views, and collapsible call parking.
+- Improved scrolling and alignment for large extension and queue lists.
+- Reduced background-tab polling and skipped setup work on snapshot requests.
+
 توسعه‌دهنده / Developer: Hamed Koohfallah · [VoipIran.io](https://voipiran.io)
