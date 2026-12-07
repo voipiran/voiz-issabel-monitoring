@@ -1,4 +1,12 @@
-# Issabel Call Monitoring
+# ☎️ Issabel Call Monitoring
+
+![Issabel 5](https://img.shields.io/badge/Issabel-5-285447)
+[![VoipIran.io](https://img.shields.io/badge/Website-VoipIran.io-285447)](https://voipiran.io)
+[![GitHub stars](https://img.shields.io/github/stars/voipiran/voiz-issabel-monitoring?logo=github&color=e0a52b)](https://github.com/voipiran/voiz-issabel-monitoring)
+
+⭐ اگر این پنل برایتان مفید است، [به پروژه در گیت‌هاب ستاره بدهید](https://github.com/voipiran/voiz-issabel-monitoring).
+
+⭐ If this dashboard helps you, [give the project a star on GitHub](https://github.com/voipiran/voiz-issabel-monitoring).
 
 ![English dashboard in LTR](ISSABEL-MONITORING4.png)
 ![داشبورد فارسی راست‌به‌چپ](ISSABEL-MONITORING3.png)
