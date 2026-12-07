@@ -137,6 +137,59 @@
   background: #1b5e20;
 }
 
+#controlPanelApplication .extension-disclosure-heading {
+  padding-block: 0;
+  padding-inline-start: 0;
+}
+
+#controlPanelApplication .extension-disclosure {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 29px;
+  padding: 5px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+#controlPanelApplication .extension-disclosure i {
+  font-size: 17px;
+}
+
+#controlPanelApplication .extension-disclosure::after {
+  content: "";
+  margin-inline-start: auto;
+  width: 7px;
+  height: 7px;
+  border-inline-end: 1px solid currentColor;
+  border-block-end: 1px solid currentColor;
+  transform: rotate(225deg);
+}
+
+#controlPanelApplication .extension-disclosure[aria-expanded="false"]::after {
+  transform: rotate(45deg);
+}
+
+#controlPanelApplication .extension-disclosure:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
+#controlPanelApplication .pbxpanel.extensions-collapsed {
+  min-height: 0 !important;
+  height: auto !important;
+}
+
+#controlPanelApplication .extensions-collapsed > :is(.extension-tools, .Extensions-List, .ui-resizable-handle) {
+  display: none;
+}
+
 .Extensions-List {
   max-height: 705px;
   overflow-y: auto;
@@ -145,14 +198,14 @@
   line-height: initial;
   padding: 4px;
 }
-.Extensions-List::-webkit-scrollbar, .Queue-Container-Agent-Client::-webkit-scrollbar, .parkinglots-list::-webkit-scrollbar {
+.Extensions-List::-webkit-scrollbar, .queue-cards::-webkit-scrollbar, .Queue-Container-Agent-Client::-webkit-scrollbar, .parkinglots-list::-webkit-scrollbar {
   width: 5px;
 }
-.Extensions-List::-webkit-scrollbar-thumb, .Queue-Container-Agent-Client::-webkit-scrollbar-thumb, .parkinglots-list::-webkit-scrollbar-thumb {
+.Extensions-List::-webkit-scrollbar-thumb, .queue-cards::-webkit-scrollbar-thumb, .Queue-Container-Agent-Client::-webkit-scrollbar-thumb, .parkinglots-list::-webkit-scrollbar-thumb {
   background-color: #4caf50;
   border-radius: 3px;
 }
-.Extensions-List::-webkit-scrollbar-track, .Queue-Container-Agent-Client::-webkit-scrollbar-track, .parkinglots-list::-webkit-scrollbar-track {
+.Extensions-List::-webkit-scrollbar-track, .queue-cards::-webkit-scrollbar-track, .Queue-Container-Agent-Client::-webkit-scrollbar-track, .parkinglots-list::-webkit-scrollbar-track {
   background: #e8f5e8;
   border-radius: 3px;
 }
@@ -251,6 +304,24 @@
 #controlPanelApplication :is(.parking-empty, .parking-slot-free) {
   color: var(--panel-muted, #526975);
   font-size: 12px;
+}
+
+#controlPanelApplication .queue-cards {
+  max-height: min(705px, 70vh);
+  overflow-y: auto;
+  padding-inline: 3px;
+  scrollbar-width: thin;
+  scrollbar-color: #4caf50 #e8f5e8;
+}
+
+#controlPanelApplication .pbxpanel:fullscreen .queue-cards {
+  max-height: none;
+  overflow: visible;
+}
+
+#controlPanelApplication :is(.Extensions-List, .queue-cards):focus-visible {
+  outline: 2px solid #347a62;
+  outline-offset: -2px;
 }
 
 .parkinglots-list {
@@ -361,6 +432,15 @@ div.statusbar {
 .left-container, .right-container {
   transition: width 0.5s ease;
 }
+
+#controlPanelApplication #left-container {
+  padding-block-start: 0;
+}
+
+#controlPanelApplication .right-container > dl.faq2 {
+  margin-block: 0;
+}
+
 .left-container {
   float: right; /* تغییر از left به right */
   width: 69%;
@@ -374,7 +454,8 @@ div.statusbar {
 }
 
 /* Responsive Media Queries (بدون تغییر) */
-:where(#controlPanelApplication[dir="ltr"]) :is(.ExtensionStyle, .TrunkStyle) { width: 240px; }
+:where(#controlPanelApplication[dir="ltr"]) .TrunkStyle { width: 240px; }
+:where(#controlPanelApplication[dir="ltr"]) .ExtensionStyle { width: min(240px, calc(100% - 4px)); }
 :where(#controlPanelApplication[dir="ltr"]) .Extensions-List { max-height: 500px; }
 :where(#controlPanelApplication[dir="ltr"]) .parkinglots-list { max-height: 400px; }
 :where(#controlPanelApplication[dir="ltr"]) .left-container { float: left; min-width: 0; }

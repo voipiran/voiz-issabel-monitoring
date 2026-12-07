@@ -1005,10 +1005,12 @@ img.extension-drag-preview {
             {{#view App.PBXPanelView controllerBinding="extensions" }}
                 <button type="button" class="panel-compact" title="نمای فشرده" aria-label="نمای فشرده" aria-pressed="false"><i class="fa fa-th" aria-hidden="true"></i></button>
                 <button type="button" class="panel-fullscreen" title="تمام‌صفحه / بازگشت" aria-label="تمام‌صفحه / بازگشت"><i class="fa fa-expand" aria-hidden="true"></i></button>
-              <dt class="operator-title-container" id="operator-title-container">
-                <i class="fa fa-phone" style="font-size:18px;"></i> {/literal}{$AREA_DESCR_EXTENSION}{literal}
-              </dt>
-                <div class="extension-tools">
+              <dt class="operator-title-container extension-disclosure-heading" id="operator-title-container">
+                    <button type="button" class="extension-disclosure" aria-expanded="true" aria-controls="extension-panel-tools Extensions-List">
+                        <i class="fa fa-phone" aria-hidden="true"></i> {/literal}{$AREA_DESCR_EXTENSION}{literal}
+                    </button>
+                </dt>
+                <div class="extension-tools" id="extension-panel-tools">
                     <input type="search" class="extension-search" aria-label="جست‌وجوی شماره یا نام" placeholder="جست‌وجوی شماره یا نام" autocomplete="off">
                     <select class="extension-status-filter" aria-label="فیلتر وضعیت داخلی">
                         <option value="all">همهٔ داخلی‌ها</option>
@@ -1016,7 +1018,7 @@ img.extension-drag-preview {
                         <option value="on-call">در حال مکالمه</option>
                     </select>
                 </div>
-                 <div class="Extensions-List" id="Extensions-List">
+                 <div class="Extensions-List" id="Extensions-List" tabindex="0" role="region" aria-label="فهرست داخلی‌ها">
                     {{#if finishedloading}}
                         {{#view App.SortablePanelView }}
                             {{#each }}
@@ -1128,7 +1130,7 @@ img.extension-drag-preview {
                     <dt>{{description}}</dt>
                     <dd>
                         {{#if finishedloading}}
-                            <div class="queue-cards">
+                            <div class="queue-cards" tabindex="0" role="region" aria-label="فهرست صف‌ها">
                                 {{#each }}
                                     {{view App.QueueView class="QueueView-large"}}
                                 {{else}}
@@ -1464,11 +1466,17 @@ var var_init = {$VAR_INIT};
     if (!root) return;
 
     root.addEventListener('click', function (event) {
-        var button = event.target.closest('.panel-fullscreen');
+        var button = event.target.closest('.extension-disclosure, .panel-fullscreen');
         if (!button) return;
 
         var panel = button.closest('.pbxpanel');
         if (!panel) return;
+
+        if (button.classList.contains('extension-disclosure')) {
+            var collapsed = panel.classList.toggle('extensions-collapsed');
+            button.setAttribute('aria-expanded', String(!collapsed));
+            return;
+        }
 
         if (!document.fullscreenEnabled) return;
 

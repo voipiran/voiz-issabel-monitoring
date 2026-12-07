@@ -839,11 +839,12 @@ img.extension-drag-preview {
             {{#view App.PBXPanelView controllerBinding="extensions" }}
                 <button type="button" class="panel-compact" title="Compact view" aria-label="Compact view" aria-pressed="false"><i class="fa fa-th" aria-hidden="true"></i></button>
                 <button type="button" class="panel-fullscreen" title="Toggle panel fullscreen" aria-label="Toggle panel fullscreen"><i class="fa fa-expand" aria-hidden="true"></i></button>
-              <dt class="operator-title-container" id="operator-title-container">
-               <i class="fa fa-phone" style="font-size:20px; padding-right:5px;"></i> {/literal}{$AREA_DESCR_EXTENSION}{literal}
-
-              </dt>
-                <div class="extension-tools">
+              <dt class="operator-title-container extension-disclosure-heading" id="operator-title-container">
+                    <button type="button" class="extension-disclosure" aria-expanded="true" aria-controls="extension-panel-tools Extensions-List">
+                        <i class="fa fa-phone" aria-hidden="true"></i> {/literal}{$AREA_DESCR_EXTENSION}{literal}
+                    </button>
+                </dt>
+                <div class="extension-tools" id="extension-panel-tools">
                     <input type="search" class="extension-search" aria-label="Search by number or name" placeholder="Search by number or name" autocomplete="off">
                     <select class="extension-status-filter" aria-label="Extension status filter">
                         <option value="all">All extensions</option>
@@ -851,7 +852,7 @@ img.extension-drag-preview {
                         <option value="on-call">On a call</option>
                     </select>
                 </div>
-                 <div class="Extensions-List" id="Extensions-List">
+                 <div class="Extensions-List" id="Extensions-List" tabindex="0" role="region" aria-label="Extension list">
                     {{#if finishedloading}}
                         {{#view App.SortablePanelView }}
                             {{#each }}
@@ -916,7 +917,7 @@ img.extension-drag-preview {
                     <dt>{{description}}</dt>
                     <dd>
                         {{#if finishedloading}}
-                            <div class="queue-cards">
+                            <div class="queue-cards" tabindex="0" role="region" aria-label="Queue list">
                                 {{#each }}
                                     {{view App.QueueView class="QueueView-large"}}
                                 {{else}}
@@ -1300,11 +1301,17 @@ var var_init = {$VAR_INIT};
     if (!root) return;
 
     root.addEventListener('click', function (event) {
-        var button = event.target.closest('.panel-fullscreen');
+        var button = event.target.closest('.extension-disclosure, .panel-fullscreen');
         if (!button) return;
 
         var panel = button.closest('.pbxpanel');
         if (!panel) return;
+
+        if (button.classList.contains('extension-disclosure')) {
+            var collapsed = panel.classList.toggle('extensions-collapsed');
+            button.setAttribute('aria-expanded', String(!collapsed));
+            return;
+        }
 
         if (!document.fullscreenEnabled) return;
 
