@@ -5,7 +5,6 @@
   آخرین ویرایش: 19 نوامبر 2025
 */
 
-global $arrLangModule;
 $arrLangModule = array(
 
     // عنوان اصلی ماژول
@@ -40,6 +39,7 @@ $arrLangModule = array(
     "Area 1 - 0 ext"                => "منطقه ۱",
     "Area 2 - 0 ext"                => "منطقه ۲",
     "Edit Name"                     => "ویرایش نام",
+    "Save"                          => "ذخیره",
 
     // سایر متن‌های عمومی
     "Name"                          => "نام",

@@ -17,9 +17,7 @@ Issabel5 Free Call Monitoring Panel
 - تمام قابلیت‌های Operator Panel قدیمی را با دقت بازسازی کرده  
 - کاملاً با **Issabel 5** سازگار است  
 - دارای **ظاهر مدرن، کارت‌مانند و کاملاً فارسی** است  
-- **نسخه انگلیسی LTR** نیز به‌صورت کامل اضافه شده است  
-- اسکریپت نصب هوشمند دارد که در ابتدای نصب از شما می‌پرسد:  
-  **«نسخه فارسی می‌خواهید یا انگلیسی؟»** و به‌صورت خودکار نسخه مناسب را نصب می‌کند
+- یک نصب مشترک با نمای پیش‌فرض انگلیسی (LTR) و دکمهٔ «فارسی» برای تغییر به نمای راست‌به‌چپ (RTL) دارد.
 
 این پروژه توسط **حامد کوه‌فلاح** — مدرس و توسعه‌دهنده تخصصی Asterisk و Issabel — طراحی و توسعه داده شده و به‌صورت **کاملاً رایگان** در اختیار تمام مدیران شبکه و سیستم‌های تلفنی و علاقه‌مندان قرار گرفته است.
 
@@ -30,14 +28,14 @@ Free, open-source replacement for the removed Operator Panel in Issabel 5.
 Fully recreates classic features
 100% compatible with Issabel 5
 Modern card-based UI (full Persian RTL + full English LTR)
-Smart installer asks: “Persian or English?” and auto-installs
+Non-interactive installation. The dashboard opens in English and the **فارسی / English** switch remembers the choice in the browser.
 Developed by Hamed Koohfallah (VOIPIRAN) – completely free for everyone.
 
 
 > با ❤️ توسعه‌یافته توسط [VoipIran.io](https://voipiran.io)
 ---
 ## Installation
-Just Copy and Paste on your Linux CLI:
+Run on the Issabel server with installation privileges:
 ```
 curl -fL -o voiz-issabel-monitoring.zip \
 https://github.com/voipiran/voiz-issabel-monitoring/archive/main.zip \
@@ -46,6 +44,11 @@ https://github.com/voipiran/voiz-issabel-monitoring/archive/main.zip \
 && chmod 755 install2.sh \
 && ./install2.sh
 ```
+
+Open **PBX → Call Monitoring** and use **فارسی / English** in the dashboard header. The switch reloads the monitoring page and applies only to this module.
+
+The installer uses the unified `control_panel` directory. The old
+`control_panel_en` directory is retained for reference.
 
 ## Give a Star! ⭐ یک ستاره با ما بدهید
 If you like this project or plan to use it in the future, please give it a star. Thanks 🙏
@@ -84,39 +87,21 @@ estimate for this polling mode. Measure actual traffic on your PBX.
 
 ### Updating an existing installation
 
-Back up `/var/www/html/modules/control_panel/`, then replace these four files
-**together** from your selected language folder (`control_panel` for Persian,
-`control_panel_en` for English) into the matching installed paths:
-
-- `index.php`
-- `libs/AGI_AsteriskManager2.class.php`
-- `libs/paloControlPanelStatus.class.php`
-- `themes/default/js/javascript.js`
-
-Preserve your installed `libs/config.php`. Close all existing dashboard tabs and
-hard-refresh after updating. No Asterisk restart or database migration is needed.
-Running `install2.sh` replaces the entire installed directory, including config
-and customizations, so targeted copying is recommended for an existing install.
+Back up `/var/www/html/modules/control_panel/`, then run `install2.sh` from the new
+release. Both language layouts are installed together. The installer preserves
+the existing `libs/config.php`. Reopen the dashboard after updating. No Asterisk
+restart or database migration is needed.
 
 ### Verification
 
-Run from the repository root with PHP CLI and Node.js; no PBX is required:
+Run the following checks from the repository root:
 
 ```sh
-php tests/startup-regression.php control_panel
-php tests/startup-regression.php control_panel_en
-node tests/browser-regression.js
+php -l control_panel/index.php
+node --check control_panel/themes/default/js/javascript.js
+bash -n install.sh && bash -n install2.sh
 ```
 
-Tests exercise mailbox response correlation over local sockets, complete snapshots
-with 100 extensions and 10 waiting callers, caller ID and answer states, queue
-isolation, object removal, one-second polling, non-overlapping requests, retry
-behavior, and deadline handling. The startup tests also run the legacy backend
-regressions. These are local simulations, not measurements of your live PBX.
-
-After deployment, check the browser Network tab for short `pbxSnapshot` requests
-roughly once a second, with no `serverevents=true` stream. With callers already
-waiting, open the page, answer a call, and hang up without reloading. Verify both
-the extension and queue-agent indicators. If snapshots time out, inspect their
-JSON error response and measure PBX/database response times rather than increasing
-the number of overlapping requests.
+On Issabel, open the dashboard in a fresh browser session and confirm that it
+opens in English. Switch to Persian, reload, and confirm the preference persists.
+Check live counters, extension groups, queues, and the switch back to English.

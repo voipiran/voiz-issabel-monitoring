@@ -40,6 +40,10 @@ $.extend($.ui.draggable.prototype, (function (orig) {
 var module_name = 'control_panel';
 var App = null;
 
+function panelIsPersian() {
+    return var_init.PANEL_LANGUAGE === 'fa';
+}
+
 // Retain unchanged models; transmit only changed or removed channel records.
 function applyCallCollectionChanges(pbxobject, changes) {
     for (var field in changes) {
@@ -895,9 +899,9 @@ $(document).ready(function() {
             target: target
         }, function(response) {
             verificar_error_session(response);
-            if (response.status === 'error') alert(response.message || 'ایزابل نتوانست تماس را برقرار کند.');
+            if (response.status === 'error') alert(response.message || (panelIsPersian() ? 'ایزابل نتوانست تماس را برقرار کند.' : 'Issabel could not originate the call.'));
         }, 'json').fail(function() {
-            alert('ارسال درخواست تماس ممکن نشد.');
+            alert(panelIsPersian() ? 'ارسال درخواست تماس ممکن نشد.' : 'The call request could not be sent.');
         }).always(function() {
             sourceCard.removeData('originatePending');
         });
@@ -1040,7 +1044,7 @@ $(document).ready(function() {
                 succeeded = true;
                 this.setProperties({
                     connected: true,
-                    lastSuccessfulUpdate: new Date().toLocaleTimeString('fa-IR', {
+                    lastSuccessfulUpdate: new Date().toLocaleTimeString(panelIsPersian() ? 'fa-IR' : 'en-GB', {
                         hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
                     })
                 });
@@ -1700,7 +1704,7 @@ function buttonAction(userExt, userTech, action){
 						          error: function(xhr) {
 						          //Do Something to handle error
 						          console.log(xhr);
-						          alert("Se ha producido un error al realizar la accion.")
+						          alert(panelIsPersian() ? 'انجام این عملیات ممکن نشد.' : 'The action could not be completed.')
 					            }
 				});
 
@@ -1737,7 +1741,7 @@ function buttonAction(userExt, userTech, action){
 						          error: function(xhr) {
 						          //Do Something to handle error
 						          console.log(xhr);
-						          alert("Se ha producido un error al realizar la accion.")
+						          alert(panelIsPersian() ? 'انجام این عملیات ممکن نشد.' : 'The action could not be completed.')
 					            }
 				});
 		}
@@ -1791,7 +1795,7 @@ function buttonHangup(userExt, userTech, line, action){
 					                    error: function(xhr) {
 					                    //Do Something to handle error
 					                    console.log(xhr);
-					                    alert("Se ha producido un error al realizar la accion.")
+					                    alert(panelIsPersian() ? 'انجام این عملیات ممکن نشد.' : 'The action could not be completed.')
 				                  	}
 				        });
 	}
@@ -1805,39 +1809,29 @@ function buttonHangup(userExt, userTech, line, action){
 
 
 function buttonWarning(number) {
+    var messages = panelIsPersian() ? [
+        'یک داخلی مقصد انتخاب کنید.',
+        'داخلی خودتان را نمی‌توانید به‌عنوان مقصد انتخاب کنید.',
+        'روی این خط از داخلی انتخاب‌شده تماس فعالی وجود ندارد.',
+        'داخلی شما برای انجام این عملیات متصل نیست.',
+        'هیچ داخلی‌ای به حساب شما اختصاص داده نشده است.'
+    ] : [
+        'Select a destination extension.',
+        'You cannot select your own extension as the destination.',
+        'There is no active call on this line of the selected extension.',
+        'Your extension is disconnected.',
+        'Your account has no assigned extension.'
+    ];
+    var message = messages[number - 1];
+    if (!message) return;
+
     const notificationContainer = document.createElement('div');
-    notificationContainer.classList.add('notification-container');
-    if (number === 1) {
-        notificationContainer.innerHTML = `
-            <div style="position: relative;">
-                <p class="notification-message">¡Debe seleccionar una extension de destino!</p>
-            </div>
-        `;
-    } else if (number === 2) {
-        notificationContainer.innerHTML = `
-            <div style="position: relative;">
-                <p class="notification-message">¡No puede seleccionar su propia extension como destino!</p>
-            </div>
-        `;
-    } else if (number === 3) {
-        notificationContainer.innerHTML = `
-            <div style="position: relative;">
-                <p class="notification-message">¡La extension seleccionada, no cuenta con llamadas en esta linea!</p>
-            </div>
-        `;
-    } else if (number === 4) {
-        notificationContainer.innerHTML = `
-            <div style="position: relative;">
-                <p class="notification-message">¡Su extension no se encuentra conectada para realizar esta acción!</p>
-            </div>
-        `;
-    }else if (number === 5) {
-        notificationContainer.innerHTML = `
-            <div style="position: relative;">
-                <p class="notification-message">¡Su cuenta no tiene una extension asociada!</p>
-            </div>
-        `;
-    }
+    notificationContainer.className = 'notification-container';
+    notificationContainer.dir = panelIsPersian() ? 'rtl' : 'ltr';
+    const notification = document.createElement('p');
+    notification.className = 'notification-message';
+    notification.textContent = message;
+    notificationContainer.appendChild(notification);
 
     document.body.appendChild(notificationContainer);
 
@@ -1927,7 +1921,7 @@ function actualizarUI(data) {
 
                 if (queueData.Members) {
                     html += '<span>';
-                    html += '<strong>کارشناس:</strong>';
+                    html += panelIsPersian() ? '<strong>کارشناس:</strong>' : '<strong>Agents:</strong>';
                     html += '</span>';
                     html += '<br>';
 
@@ -1957,8 +1951,8 @@ function actualizarUI(data) {
             } else if (queueParameters) {
             	var html = '';
             	html += '<div>';
-							html += '<span class="answered" style="margin-right: 20px"><strong title="این اطلاعات هر ۵ دقیقه یک‌بار به‌روزرسانی می‌شوند..">پاسخ شده:</strong> (' + queueData.Completed + ')</span>';
-							html += '<span class="abandoned"><strong title="این اطلاعات هر ۵ دقیقه یک‌بار به‌روزرسانی می‌شوند..">بدون پاسخ:</strong> (' + queueData.Abandoned + ')</span>';
+							html += '<span class="answered" style="margin-right: 20px"><strong>' + (panelIsPersian() ? 'پاسخ‌داده‌شده:' : 'Answered:') + '</strong> (' + queueData.Completed + ')</span>';
+							html += '<span class="abandoned"><strong>' + (panelIsPersian() ? 'رهاشده:' : 'Abandoned:') + '</strong> (' + queueData.Abandoned + ')</span>';
 							html += '</div>';
               queueParameters.innerHTML = html;
             }
@@ -2016,45 +2010,45 @@ function memberStatus(status, paused) {
     if (paused !== "0" && status !== "5") {
         return {
             statusImage: "<i class='fa fa-pause' style='padding-right:4px; padding-left:1px; font-size:13px'></i>",
-circleHTML: '<div class="circle yellow" title="در حالت مکث"></div>'
+circleHTML: '<div class="circle yellow" title="' + (panelIsPersian() ? 'در حالت مکث' : 'Paused') + '"></div>'
         };
     }
 
     switch (status) {
         case '1':
             return {
-                statusImage: '<img src="/modules/'+module_name+'/images/agent-available.png" alt="Disponible" style="padding-right:1px;"/>',
-                circleHTML: '<span class="circle green" title="Disponible"></span>'
+                statusImage: '<img src="/modules/'+module_name+'/images/' + (panelIsPersian() ? 'agent-available.png' : 'agent-available-en.png') + '" alt="" style="padding-right:1px;"/>',
+                circleHTML: '<span class="circle green" title="' + (panelIsPersian() ? 'آماده' : 'Available') + '"></span>'
             };
         case '2':
             return {
-                statusImage: '<img src="/modules/'+module_name+'/images/agent-busy.png" alt="Ocupado" style="padding-right:1px;"/>',
-                circleHTML: '<div class="circle orange" title="Ocupado"></div>'
+                statusImage: '<img src="/modules/'+module_name+'/images/agent-busy.png" alt="" style="padding-right:1px;"/>',
+                circleHTML: '<div class="circle orange" title="' + (panelIsPersian() ? 'در حال مکالمه' : 'Busy') + '"></div>'
             };
         case '4':
             return {
-                statusImage: '<img src="/modules/'+module_name+'/images/agent-busy.png" alt="Invalidado" style="padding-right:1px;"/>',
-                circleHTML: '<div class="circle strong-red" title="Invalidado"></div>'
+                statusImage: '<img src="/modules/'+module_name+'/images/agent-busy.png" alt="" style="padding-right:1px;"/>',
+                circleHTML: '<div class="circle strong-red" title="' + (panelIsPersian() ? 'نامعتبر' : 'Invalid') + '"></div>'
             };
         case '5':
             return {
 statusImage: '<i class="fa fa-phone-slash" style="color:#e74c3c; font-size:16px;"></i>',
-        circleHTML: '<div class="circle strong-red" title="قطع شده"></div>'
+        circleHTML: '<div class="circle strong-red" title="' + (panelIsPersian() ? 'قطع شده' : 'Disconnected') + '"></div>'
             };
         case '6':
             return {
-                statusImage: '<img src="/modules/'+module_name+'/images/agent-ringing.gif" alt="Ringeando" style="padding-right:1px;"/>',
-                circleHTML: '<div class="circle yellow" title="Ringeando"></div>'
+                statusImage: '<img src="/modules/'+module_name+'/images/agent-ringing.gif" alt="" style="padding-right:1px;"/>',
+                circleHTML: '<div class="circle yellow" title="' + (panelIsPersian() ? 'در حال زنگ' : 'Ringing') + '"></div>'
             };
         case '7':
             return {
-                statusImage: '<img src="/modules/'+module_name+'/images/agent-busy.png" alt="Ring In Use" style="padding-right:1px;"/>',
-                circleHTML: '<div class="circle orange-yellow" title="Ring In Use"></div>'
+                statusImage: '<img src="/modules/'+module_name+'/images/agent-busy.png" alt="" style="padding-right:1px;"/>',
+                circleHTML: '<div class="circle orange-yellow" title="' + (panelIsPersian() ? 'در حال زنگ حین مکالمه' : 'Ringing while busy') + '"></div>'
             };
         case '8':
             return {
                 statusImage: "<i class='fa fa-stop' style='padding-right:4px; padding-left:1px; font-size:13px'></i>",
-                circleHTML: '<div class="circle orange" title="Agent On Hold"></div>'
+                circleHTML: '<div class="circle orange" title="' + (panelIsPersian() ? 'در انتظار' : 'On hold') + '"></div>'
             };
         default:
             return {

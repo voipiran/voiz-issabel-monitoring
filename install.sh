@@ -1,5 +1,4 @@
 #!/bin/bash
+set -eu
 
-yes | cp -ar control_panel/ /var/www/html/modules
-yes | issabel-menumerge control.xml
-
+exec bash "$(dirname -- "$0")/install2.sh" "$@"

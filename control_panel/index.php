@@ -77,81 +77,74 @@ function handleJSON_unimplemented($smarty, $module_name, $local_templates_dir)
 
 
 
+function controlPanelLanguage($requested, $saved)
+{
+    if ($requested === 'fa' || $requested === 'en') return $requested;
+    return $saved === 'fa' ? 'fa' : 'en';
+}
+
 function handleHTML_mainReport($smarty, $module_name, $local_templates_dir)
 {
+    $cookieName = 'issabel_control_panel_language';
+    $requested = isset($_GET['panel_language']) ? $_GET['panel_language'] : NULL;
+    $saved = isset($_COOKIE[$cookieName]) ? $_COOKIE[$cookieName] : NULL;
+    $language = controlPanelLanguage($requested, $saved);
 
-    //obtenemos la extension actual del usuario activo
-    global $arrConf;
+    if ($requested === $language && !headers_sent()) {
+        $cookiePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), "/\\") . '/';
+        $secure = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
+        if (setcookie($cookieName, $language, time() + 31536000, $cookiePath, '', $secure, TRUE)) {
+            Header('Location: index.php?menu=' . rawurlencode($module_name), TRUE, 303);
+            return '';
+        }
+    }
 
+    $arrLangModule = array();
+    if ($language === 'fa') require dirname(__FILE__) . '/lang/fa.lang';
+    $translate = function ($label) use ($arrLangModule) {
+        return isset($arrLangModule[$label]) ? $arrLangModule[$label] : $label;
+    };
 
-
-$smarty->assign(array(
-        'title' => _tr('Control Panel'),
-        'LBL_EDIT_NAME' => _tr('Edit Name'),
-        'LBL_SAVE_NAME' => _tr('Save'),
-        'icon' => 'modules/'.$module_name.'/images/pbx_operator_panel.png',
-        'LBL_NEW' => _tr('New'),
-        'LBL_OLD' => _tr('Old'),
-        // ... بقیه خطوط قبلی ...
-
-        // ←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←
-        // فارسی‌سازی کامل عنوان بخش‌ها - نسخه ۱۰۰٪ بدون خطا
-        'TITLE_EXTENSIONS'      => 'داخلی‌ها',
-        'TITLE_QUEUES'          => 'صف‌ها',
-        'TITLE_CONFERENCES'     => 'کنفرانس‌ها',
-        'TITLE_PARKINGLOTS'     => 'پارکینگ تماس',
-        'TITLE_TRUNKS'          => 'ترانک‌های SIP/IAX',
-        'TITLE_CUSTOMERS_QUEUE' => 'مشتریان در صف:',
-        'TITLE_AGENTS'          => 'اپراتورها',
-        'TITLE_EDIT_NAME'       => 'ویرایش نام',
-        'TITLE_AREA_1'          => 'منطقه ۱',
-        'TITLE_AREA_2'          => 'منطقه ۲',
-        // ←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←
-    ));
-
-    // Inicialización del estado del módulo
     paloServerSentEvents::generarEstadoHash($module_name, array());
     $pUtils = new paloControlPanelUtils();
     $areaProp = $pUtils->loadAreaProperties();
-    foreach (array_keys($areaProp) as $k)
-        $areaProp[$k]['description'] = _tr($areaProp[$k]['description']);
-    
-    // Ember.js requiere jQuery 1.7.2 o superior.
+    foreach (array_keys($areaProp) as $key) {
+        $areaProp[$key]['description'] = $translate($areaProp[$key]['description']);
+        $smarty->assign('AREA_DESCR_' . strtoupper($key), $areaProp[$key]['description']);
+    }
+
     modificarReferenciasLibreriasJS($smarty, $module_name);
-
     $json = new Services_JSON();
-
     $smarty->assign(array(
-        'title'                     =>  _tr('Control Panel'),
-        'LBL_EDIT_NAME'             =>  _tr('Edit Name'),
-        'LBL_SAVE_NAME'             =>  _tr('Save'),
-        'icon'                      =>  'modules/'.$module_name.'/images/pbx_operator_panel.png',
-        'LBL_NEW'                   =>  _tr('New'),
-        'LBL_OLD'                   =>  _tr('Old'),
-        'LBL_QUEUE_MEMBERS'         =>  _tr('Members'),
-        'LBL_QUEUE_NO_MEMBERS'      =>  _tr('Not Attended'),
-        'LBL_QUEUE_CALLERS'         =>  _tr('Callers'),
-        'LBL_QUEUE_NO_CALLERS'      =>  _tr('No Callers'),
-        'LBL_CONF_PARTICIPANTS'     =>  _tr('Participant(s)'),
-        'LBL_PARKED'                =>  _tr('Parked'),
-        'ARRLANG_MAIN'              =>  $json->encode(array(
-            'LBL_HIDE_ALL'      =>  _tr('Hide All'),
-            'LBL_SHOW_ALL'      =>  _tr('Show All'),
+        'title'                 => $translate('Control Panel'),
+        'LBL_EDIT_NAME'         => $translate('Edit Name'),
+        'LBL_SAVE_NAME'         => $translate('Save'),
+        'icon'                  => 'modules/' . $module_name . '/images/pbx_operator_panel.png',
+        'LBL_NEW'               => $translate('New'),
+        'LBL_OLD'               => $translate('Old'),
+        'LBL_QUEUE_MEMBERS'     => $translate('Members'),
+        'LBL_QUEUE_NO_MEMBERS'  => $translate('Not Attended'),
+        'LBL_QUEUE_CALLERS'     => $translate('Callers'),
+        'LBL_QUEUE_NO_CALLERS'  => $translate('No Callers'),
+        'LBL_CONF_PARTICIPANTS' => $translate('Participant(s)'),
+        'LBL_PARKED'            => $translate('Parked'),
+        'ARRLANG_MAIN'          => $json->encode(array(
+            'LBL_HIDE_ALL'      => $translate('Hide All'),
+            'LBL_SHOW_ALL'      => $translate('Show All'),
         )),
-        'VAR_INIT'                  =>  $json->encode(array(
-            'ESTADO_CLIENTE_HASH'   =>  $_SESSION[$module_name]['estadoClienteHash'],
-            'ESTADO_PANELES'        =>  $areaProp,
-            'TIMESTAMP_START'       =>  time(),
-	   
-
+        'VAR_INIT'              => $json->encode(array(
+            'ESTADO_CLIENTE_HASH' => $_SESSION[$module_name]['estadoClienteHash'],
+            'ESTADO_PANELES'      => $areaProp,
+            'TIMESTAMP_START'    => time(),
+            'PANEL_LANGUAGE'     => $language,
         )),
     ));
-    foreach ($areaProp as $k => $tupla) {
-    	$smarty->assign('AREA_DESCR_'.strtoupper($k), $tupla['description']);
+
+    $template = $language === 'fa' ? 'panel.fa.tpl' : 'panel.tpl';
+    if (!is_file($local_templates_dir . '/panel.tpl') || !is_file($local_templates_dir . '/panel.fa.tpl')) {
+        $local_templates_dir = dirname(__FILE__) . '/themes/default';
     }
-    $c = $smarty->fetch($local_templates_dir.'/panel.tpl');
-    
-    return $c;
+    return $smarty->fetch($local_templates_dir . '/' . $template);
 }
 
 // A short request returning a fresh, complete snapshot. Authentication has
@@ -376,16 +369,15 @@ function modificarReferenciasLibreriasJS($smarty, $module_name)
             unset($listaLibsJS_modulo[$k]);
         }
     }
-    // The desktop template and this script must use the same release.
-    $sDashboardScript = 'themes/default/js/javascript.js';
-    $sDashboardVersion = sha1_file(dirname(__FILE__) . '/' . $sDashboardScript);
-    if ($sDashboardVersion !== FALSE) {
-        foreach ($listaLibsJS_modulo as $k => $sHeader) {
-            $listaLibsJS_modulo[$k] = preg_replace(
-                '~themes/default/js/javascript\.js(?:\?[^"\x27\s<>]*)?~',
-                $sDashboardScript . '?v=' . $sDashboardVersion,
-                $sHeader
-            );
+    // Keep the installed templates, JavaScript and stylesheet in sync with browser caches.
+    foreach (array('themes/default/js/javascript.js', 'themes/default/css/style.css') as $asset) {
+        $assetPath = dirname(__FILE__) . '/' . $asset;
+        if (!is_file($assetPath)) continue;
+        $version = sha1_file($assetPath);
+        if ($version === FALSE) continue;
+        $pattern = '~' . preg_quote($asset, '~') . '(?:\?[^"\x27\s<>]*)?(?=["\x27])~';
+        foreach ($listaLibsJS_modulo as $key => $header) {
+            $listaLibsJS_modulo[$key] = preg_replace($pattern, $asset . '?v=' . $version, $header);
         }
     }
 

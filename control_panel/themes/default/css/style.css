@@ -1,19 +1,50 @@
-/* === فایل CSS کامل — سبک QPanel (سبز، سفید، کارت‌های شیک) + پشتیبانی کامل RTL و فارسی === */
-/* فقط کپی کنید و جایگزین کنید — متن فارسی راست‌چین، Extensions → اکستنشن‌ها، و غیره */
-
-/* به جای * که همه چیز رو خراب می‌کرد */
-body, div, span, p, a, td, th, li, dt, dd, input, textarea, select, label, h1, h2, h3, h4, h5, h6 {
-    direction: rtl !important;
-    text-align: right !important;
-    font-family: "IRANSans", Tahoma, sans-serif !important;
+#controlPanelApplication[dir="ltr"] {
+  --monitor-direction: ltr;
 }
 
-/* مهم: آیکون‌های FontAwesome رو از این قانون مستثنی کن تا مربع نشن */
-i, .fa, .fas, .far, .fab, [class^="fa-"], [class*=" fa-"] {
-    direction: ltr !important;
-    text-align: center !important;
-    font-family: "Font Awesome 5 Free", "Font Awesome 5 Brands", "FontAwesome" !important;
+#controlPanelApplication[dir="rtl"] {
+  --monitor-direction: rtl;
 }
+
+#controlPanelApplication :where(div, span, p, a, td, th, li, dt, dd, input, textarea, select, label, h1, h2, h3, h4, h5, h6) {
+  direction: var(--monitor-direction) !important;
+  text-align: start !important;
+  font-family: "IRANSans", Tahoma, sans-serif !important;
+}
+
+#controlPanelApplication :where(i, .fa, .fas, .far, .fab, [class^="fa-"], [class*=" fa-"]) {
+  direction: ltr !important;
+  text-align: center !important;
+  font-family: "Font Awesome 5 Free", "Font Awesome 5 Brands", "FontAwesome" !important;
+}
+
+#controlPanelApplication .dashboard-status-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-bottom: 8px;
+}
+
+#controlPanelApplication .dashboard-status-top > .dashboard-connection {
+  margin-bottom: 0;
+}
+
+#controlPanelApplication .dashboard-language-switch {
+  padding: 3px 10px;
+  border: 1px solid var(--panel-border);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--panel-heading);
+  font-size: 12px;
+  text-decoration: none;
+  unicode-bidi: isolate;
+}
+
+#controlPanelApplication .dashboard-language-switch[dir="rtl"] { direction: rtl !important; }
+#controlPanelApplication .dashboard-language-switch[dir="ltr"] { direction: ltr !important; }
+#controlPanelApplication .dashboard-language-switch:hover { background: var(--panel-surface); }
 
 .pbxpanel {
   padding: 6px;
@@ -220,6 +251,16 @@ div.statusbar {
 }
 
 /* Responsive Media Queries (بدون تغییر) */
+:where(#controlPanelApplication[dir="ltr"]) .pbxelement { width: 240px; }
+:where(#controlPanelApplication[dir="ltr"]) .Extensions-List { max-height: 500px; }
+:where(#controlPanelApplication[dir="ltr"]) .parkinglots-list { max-height: 400px; }
+:where(#controlPanelApplication[dir="ltr"]) .left-container { float: left; min-width: 0; }
+:where(#controlPanelApplication[dir="ltr"]) .right-container { float: right; min-width: 0; }
+:where(#controlPanelApplication[dir="ltr"]) .left-container { width: 69%; }
+:where(#controlPanelApplication[dir="ltr"]) .right-container { width: 30%; }
+:where(#controlPanelApplication[dir="ltr"]) .right-container .pbxpanel dt { padding-left: 15px; }
+:where(#controlPanelApplication[dir="ltr"]) .agent-container { margin-left: 3px; padding: 0; }
+
 @media only screen and (max-width: 1399px) {
   .left-container, .right-container { float: none; width: 100%; }
 }

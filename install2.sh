@@ -1,56 +1,31 @@
 #!/bin/bash
-clear
-# Colorize output
-RED='\033[0;31m'
-GREEN='\033[0;32m'
-YELLOW='\033[1;33m'
-CYAN='\033[0;36m'
-MAGENTA='\033[1;35m'
-BOLD='\033[1m'
-NC='\033[0m' # No color
-echo -e "${MAGENTA}###############################################################${NC}"
-echo -e "${CYAN}██╗   ██╗ ██████╗ ██╗██████╗ ██╗██████╗  █████╗ ███╗   ██╗${NC}"
-echo -e "${CYAN}██║   ██║██╔═══██╗██║██╔══██╗██║██╔══██╗██╔══██╗████╗  ██║${NC}"
-echo -e "${CYAN}██║   ██║██║   ██║██║██████╔╝██║██████╔╝███████║██╔██╗ ██║${NC}"
-echo -e "${CYAN}╚██╗ ██╔╝██║   ██║██║██╔═══╝ ██║██╔══██╗██╔══██║██║╚██╗██║${NC}"
-echo -e "${CYAN} ╚████╔╝ ╚██████╔╝██║██║     ██║██║  ██║██║  ██║██║ ╚████║${NC}"
-echo -e "${CYAN}  ╚═══╝   ╚═════╝ ╚═╝╚═╝     ╚═╝╚══╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝${NC}"
-echo -e "${MAGENTA}###############################################################${NC}"
-echo -e "${MAGENTA}                    https://voipiran.io                    ${NC}"
-echo -e "${MAGENTA}###############################################################${NC}"
-echo ""
+set -eu
 
-# سوال ساده و بدون هیچ پیچیدگی
-echo -e "${BOLD}نسخه مورد نظر خود را انتخاب کنید:${NC}"
-echo ""
-echo -e "${GREEN}1)${NC} Persian (RTL)"
-echo -e "${GREEN}2)${NC} English (LTR)"
-echo ""
-read -p "Choose 1 or 2: " lang
-echo ""
+source_dir="$(cd -- "$(dirname -- "$0")" && pwd)"
+destination="/var/www/html/modules/control_panel"
 
-# اگر چیزی نزد یا 1 زد → فارسی
-if [[ "$lang" != "2" ]]; then
-    echo -e "${GREEN}در حال نصب نسخه فارسی...${NC}"
-    rm -rf /var/www/html/modules/control_panel
-    cp -ar control_panel/ /var/www/html/modules/control_panel
-else
-    echo -e "${GREEN}در حال نصب نسخه انگلیسی...${NC}"
-    rm -rf /var/www/html/modules/control_panel
-    cp -ar control_panel_en/ /var/www/html/modules/control_panel
+for template in panel.tpl panel.fa.tpl; do
+    if [ ! -f "$source_dir/control_panel/themes/default/$template" ]; then
+        printf 'Missing template: %s\n' "$template" >&2
+        exit 1
+    fi
+done
+if ! command -v issabel-menumerge >/dev/null 2>&1; then
+    printf '%s\n' 'Issabel installer command issabel-menumerge was not found.' >&2
+    exit 1
 fi
 
-# بقیه کارها
-yes | issabel-menumerge control.xml > /dev/null 2>&1
-chown -R asterisk:asterisk /var/www/html/modules/control_panel
-chmod -R 755 /var/www/html/modules/control_panel
+staging="$(mktemp -d)"
+trap 'rm -rf -- "$staging"' EXIT
+mkdir -- "$staging/module"
+cp -a -- "$source_dir/control_panel/." "$staging/module/"
+chmod -R u+rwX,go+rX -- "$staging/module"
+if [ -f "$destination/libs/config.php" ]; then
+    cp -p -- "$destination/libs/config.php" "$staging/module/libs/config.php"
+fi
+chown -R asterisk:asterisk -- "$staging/module"
 
-echo ""
-echo -e "${MAGENTA}╔══════════════════════════════════════╗${NC}"
-echo -e "${MAGENTA}║        نصب با موفقیت انجام شد!       ║${NC}"
-echo -e "${MAGENTA}╚══════════════════════════════════════╝${NC}"
-echo ""
-echo ""
-echo -e "توسعه‌یافته با ${RED}♥${NC} توسط VoipIran.io"
-echo -e "https://voipiran.io"
-echo ""
+mkdir -p -- "$destination"
+cp -a -- "$staging/module/." "$destination/"
+yes | issabel-menumerge "$source_dir/control.xml"
+printf '%s\n' 'Call Monitoring installed. Open PBX > Call Monitoring to choose English or فارسی.'
