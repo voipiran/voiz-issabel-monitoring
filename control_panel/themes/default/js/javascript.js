@@ -1658,7 +1658,7 @@ function selectExtension(element, titleData) {
 
     // Si se hace clic en el mismo contenedor, desmarca
     if (selectedContainer && selectedContainer.id === idContainer) {
-        selectedContainer.style.border = ""; // Desmarca el contenedor
+        selectedContainer.classList.remove('is-selected'); // Desmarca el contenedor
         selectedContainer = null;
         selectedTech 			= null;
         selectedExtension = null;
@@ -1704,7 +1704,7 @@ function selectExtension(element, titleData) {
         }
     } else {
     	if (selectedContainer){
-    	selectedContainer.style.border = ""; // Desmarca el contenedor
+        selectedContainer.classList.remove('is-selected'); // Desmarca el contenedor
     	}
         selectedContainer = null;
         selectedTech 			= null;
@@ -1716,7 +1716,7 @@ function selectExtension(element, titleData) {
 
     // Desmarca el contenedor previamente seleccionado
     if (selectedContainer) {
-        selectedContainer.style.border = "";
+        selectedContainer.classList.remove('is-selected');
     }
 
     // Actualiza las variables globales con las locales
@@ -1729,7 +1729,7 @@ function selectExtension(element, titleData) {
     if (hasPbxActiveClass) {
         var containerExtension = document.getElementById(idContainer);
         if (containerExtension) {
-            containerExtension.style.border = "2px solid #003bec";
+            containerExtension.classList.add('is-selected');
             selectedContainer = containerExtension;
         }
     }
@@ -1739,7 +1739,7 @@ function selectExtension(element, titleData) {
 document.addEventListener("click", function(event) {
   setTimeout(function() {
     if (selectedContainer && !event.target.closest(".ExtensionStyle")) {
-      selectedContainer.style.border = ""; // Desmarca el contenedor cuando se hace clic en cualquier otro lugar del documento
+      selectedContainer.classList.remove('is-selected'); // Desmarca el contenedor cuando se hace clic en cualquier otro lugar del documento
       selectedContainer = null;
       selectedTech 			= null;
 			selectedExtension = null;
@@ -1910,7 +1910,7 @@ function buttonWarning(number) {
     if (!message) return;
 
     const notificationContainer = document.createElement('div');
-    notificationContainer.className = 'notification-container';
+    notificationContainer.className = 'notification-container monitoring-notification';
     notificationContainer.dir = panelIsPersian() ? 'rtl' : 'ltr';
     const notification = document.createElement('p');
     notification.className = 'notification-message';

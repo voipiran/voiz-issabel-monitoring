@@ -3,35 +3,6 @@
 {literal}
 #controlPanelApplication .pbxpanel { position: relative; }
 
-#controlPanelApplication .containerAll {
-  --panel-heading: #285447;
-  --panel-border: #c6d4d7;
-  --panel-ink: #263d47;
-  --panel-muted: #526975;
-  --panel-surface: #f1f5f5;
-  background: #f8faf9;
-}
-
-#controlPanelApplication .pbxpanel {
-  border-color: var(--panel-border);
-  background: var(--panel-surface);
-  box-shadow: 0 2px 6px rgba(38, 61, 71, 0.1);
-}
-
-#controlPanelApplication .operator-title-container,
-#controlPanelApplication .right-container .pbxpanel > dt {
-  border: 1px solid var(--panel-heading);
-  border-radius: 6px;
-  background: var(--panel-heading);
-  color: #fff;
-}
-
-#controlPanelApplication .ExtensionStyle.pbxactive,
-#controlPanelApplication .TrunkStyle.pbxactive {
-  border-color: #93bea7;
-  background: #e8f4ec;
-}
-
 #controlPanelApplication .TrunkStyle {
   height: auto;
   min-height: 58px;
@@ -111,11 +82,11 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #a26b29;
+  background: var(--panel-wait-border);
 }
 
 #controlPanelApplication .connection-online {
-  background: #337454;
+  background: var(--panel-online-dot);
 }
 
 #controlPanelApplication .dashboard-summary {
@@ -141,7 +112,7 @@
   padding: 8px 12px;
   border: 1px solid var(--panel-border);
   border-radius: 8px;
-  background: #fff;
+  background: var(--panel-card);
 }
 
 #controlPanelApplication .dashboard-stat > strong {
@@ -162,7 +133,7 @@
   width: 23px;
   height: 23px;
   border-radius: 6px;
-  background: #edf3f2;
+  background: var(--panel-neutral);
   color: var(--stat-ink);
   font-size: 13px;
 }
@@ -174,9 +145,9 @@
   font-size: 12px;
 }
 
-#controlPanelApplication .summary-online { --stat-ink: #2b684b; }
-#controlPanelApplication .summary-on-call { --stat-ink: #a13432; }
-#controlPanelApplication .summary-waiting { --stat-ink: #825221; }
+#controlPanelApplication .summary-online { --stat-ink: var(--panel-online-ink); }
+#controlPanelApplication .summary-on-call { --stat-ink: var(--panel-call-ink); }
+#controlPanelApplication .summary-waiting { --stat-ink: var(--panel-wait-ink); }
 
 
 
@@ -210,7 +181,7 @@
   min-width: 0;
   max-height: 32px;
   overflow: hidden;
-  color: #244b68;
+  color: var(--panel-muted);
   font-size: 12px;
 }
 
@@ -223,9 +194,9 @@
 }
 
 #controlPanelApplication .ExtensionStyle:is(.pbx-in-call, :has(.phone-icon img[src$="/icon_upPhone.png"])) {
-  background: #fff3f2;
-  border-color: #c73d3a;
-  box-shadow: inset 0 0 0 1px #c73d3a;
+  background: var(--panel-call-surface);
+  border-color: var(--panel-call-border);
+  box-shadow: inset 0 0 0 1px var(--panel-call-border);
 }
 
 #controlPanelApplication .ExtensionStyle .phone-icon {
@@ -261,26 +232,26 @@
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
-  color: #233e55;
+  color: var(--panel-ink);
   font-weight: 600;
 }
 
 #controlPanelApplication .extension-timer {
   flex: 0 0 auto;
-  color: #425f73;
+  color: var(--panel-muted);
   font-variant-numeric: tabular-nums;
 }
 
 #controlPanelApplication .QueueView-large {
   box-sizing: border-box;
-  background: #fff;
-  border-color: #bdcdd5;
+  background: var(--panel-card);
+  border-color: var(--panel-border);
 }
 
 #controlPanelApplication .queue-card {
   overflow: hidden;
   border-radius: 8px;
-  background: #fff;
+  background: var(--panel-card);
 }
 
 #controlPanelApplication .queue-card-header {
@@ -290,7 +261,7 @@
   gap: 8px;
   padding: 8px 12px;
   background: var(--panel-heading);
-  color: #fff;
+  color: var(--panel-heading-ink);
 }
 
 #controlPanelApplication .queue-card-title {
@@ -319,7 +290,7 @@
   grid-template-columns: repeat(auto-fit, minmax(78px, 1fr));
   gap: 6px;
   padding: 8px;
-  background: #f3f7f6;
+  background: var(--panel-surface);
 }
 
 #controlPanelApplication .queue-metric {
@@ -328,19 +299,19 @@
   gap: 2px;
   padding: 5px;
   border-radius: 6px;
-  background: #fff;
-  color: #415765;
+  background: var(--panel-card);
+  color: var(--panel-muted);
   font-size: 11px;
 }
 
 #controlPanelApplication .queue-metric strong {
-  color: #245838;
+  color: var(--panel-online-ink);
   font-size: 18px;
   font-variant-numeric: tabular-nums;
 }
 
 #controlPanelApplication [data-queue-stat="abandoned"] {
-  color: #a13432;
+  color: var(--panel-call-ink);
 }
 
 #controlPanelApplication .queue-card-body {
@@ -356,7 +327,7 @@
   min-width: 0;
   padding: 5px 7px;
   border-radius: 6px;
-  background: #f5f8fa;
+  background: var(--panel-surface);
   overflow-wrap: anywhere;
 }
 
@@ -372,14 +343,14 @@
   min-width: 18px;
   padding: 2px 6px;
   border-radius: 5px;
-  background: #e4edf1;
-  color: #304b5a;
+  background: var(--panel-neutral);
+  color: var(--panel-ink);
   text-align: center;
 }
 
 #controlPanelApplication .queue-waiting-active {
-  background: #ffedc8;
-  color: #773900;
+  background: var(--panel-wait-surface);
+  color: var(--panel-wait-ink);
 }
 
 #controlPanelApplication .queue-waiting-caller,
@@ -389,7 +360,7 @@
 }
 
 #controlPanelApplication .queue-waiting-empty {
-  color: #4b606c;
+  color: var(--panel-muted);
 }
 
 #controlPanelApplication .pbxpanel > .panel-fullscreen,
@@ -405,8 +376,8 @@
   padding: 0;
   border: 1px solid rgba(255, 255, 255, 0.45);
   border-radius: 4px;
-  background: rgba(0, 0, 0, 0.15);
-  color: #fff;
+  background: var(--panel-hover-overlay);
+  color: var(--panel-heading-ink);
   text-align: center;
   cursor: pointer;
 }
@@ -415,7 +386,7 @@
 #controlPanelApplication .pbxpanel > .panel-fullscreen:focus-visible,
 #controlPanelApplication .pbxpanel > .panel-compact:hover,
 #controlPanelApplication .pbxpanel > .panel-compact:focus-visible {
-  background: rgba(0, 0, 0, 0.35);
+  background: rgba(255, 255, 255, 0.22);
 }
 
 #controlPanelApplication .pbxpanel > .panel-fullscreen + dt {
@@ -443,8 +414,8 @@
 }
 
 #controlPanelApplication .pbxpanel > .panel-compact[aria-pressed="true"] {
-  background: #fff;
-  color: #285447;
+  background: var(--panel-accent);
+  color: var(--panel-accent-ink);
 }
 
 #controlPanelApplication .pbxpanel > .panel-compact ~ dt {
@@ -503,15 +474,15 @@
   flex: 0 0 6px;
   height: 6px;
   border-radius: 50%;
-  background: #8596a0;
+  background: var(--panel-offline-dot);
 }
 
 #controlPanelApplication .panel-is-compact .pbxactive .extension-card-heading::before {
-  background: #337454;
+  background: var(--panel-online-dot);
 }
 
 #controlPanelApplication .panel-is-compact .ExtensionStyle:is(.pbx-in-call, :has(.phone-icon img[src$="/icon_upPhone.png"])) .extension-card-heading::before {
-  background: #c73d3a;
+  background: var(--panel-call-border);
 }
 
 #controlPanelApplication .panel-is-compact .extension-compact-name,
@@ -561,8 +532,8 @@
 #controlPanelApplication .panel-is-compact .queue-card-header {
   min-height: 32px;
   padding: 4px 7px;
-  background: #fff;
-  color: #263d47;
+  background: var(--panel-card);
+  color: var(--panel-ink);
 }
 
 #controlPanelApplication .panel-is-compact .queue-compact-count {
@@ -592,7 +563,7 @@
 }
 
 #controlPanelApplication .ExtensionStyle.extension-drop-target {
-  outline: 2px solid #347a62;
+  outline: 2px solid var(--panel-focus);
   outline-offset: -2px;
 }
 
@@ -659,7 +630,7 @@ img.extension-drag-preview {
   padding: 3px 8px;
   border: 1px solid var(--panel-border);
   border-radius: 6px;
-  background: #fff;
+  background: var(--panel-card);
   color: var(--panel-ink);
   font-size: 12px;
 }
@@ -701,16 +672,16 @@ img.extension-drag-preview {
 }
 
 #controlPanelApplication .QueueView-large.queue-longest-wait {
-  border-color: #b6823f;
-  box-shadow: inset 0 0 0 1px #b6823f;
+  border-color: var(--panel-wait-border);
+  box-shadow: inset 0 0 0 1px var(--panel-wait-border);
 }
 
 #controlPanelApplication .queue-longest-wait .queue-oldest-wait {
   width: fit-content;
   padding-inline: 5px;
   border-radius: 4px;
-  background: #fff0d4;
-  color: #734712;
+  background: var(--panel-wait-surface);
+  color: var(--panel-wait-ink);
 }
 
 #controlPanelApplication .pbxpanel:fullscreen {
@@ -812,7 +783,7 @@ img.extension-drag-preview {
   padding: 2px 6px;
   border-radius: 4px;
   background: rgba(255, 255, 255, 0.15);
-  color: #fff;
+  color: var(--panel-heading-ink);
   font-size: 11px;
 }
 
@@ -1447,13 +1418,12 @@ img.extension-drag-preview {
 </div>
 
 <!-- لینک VoipIran - مینیمال و هماهنگ با تم Issabel -->
-<div style="margin: 20px 10px 10px; padding: 14px 18px; background: #f8fff9; border: 1px solid #e0e8e2; border-left: 4px solid #27ae60; border-radius: 10px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.06);">
-    <a href="https://voipiran.io" target="_blank" rel="noopener" style="text-decoration: none; color: #2c3e50; font-size: 15px; font-weight: 500; display: inline-flex; align-items: center; gap: 12px; transition: color 0.2s;">
+<div class="monitoring-credit">
+    <a href="https://voipiran.io" target="_blank" rel="noopener">
         <img src="modules/control_panel/images/voipiran.png"
              alt="VoipIran"
-             loading="lazy"
-             style="width: auto; height: auto; max-width: 110px; max-height: 44px; border-radius: 6px;">
-        <span style="color: #27ae60;">توسعه‌یافته توسط VoipIran.io</span>
+             loading="lazy">
+        <span>توسعه‌یافته توسط VoipIran.io</span>
     </a>
 </div>
 

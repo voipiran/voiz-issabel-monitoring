@@ -1,3 +1,173 @@
+#controlPanelApplication,
+.monitoring-credit,
+.monitoring-notification {
+  --panel-heading: #303430;
+  --panel-heading-ink: #f7f9f4;
+  --panel-heading-hover: #3d443a;
+  --panel-accent: #abd26a;
+  --panel-accent-ink: #38551e;
+  --panel-border: #d3dacd;
+  --panel-border-strong: #a4b09d;
+  --panel-ink: #293128;
+  --panel-muted: #505d50;
+  --panel-neutral: #e8ede5;
+  --panel-surface: #f2f5ef;
+  --panel-canvas: #f8faf7;
+  --panel-card: #fff;
+  --panel-shadow: 0 1px 3px rgba(34, 43, 29, 0.07);
+  --panel-shadow-raised: 0 4px 12px rgba(34, 43, 29, 0.11);
+  --panel-hover-overlay: rgba(255, 255, 255, 0.13);
+  --panel-online-ink: #3c6225;
+  --panel-online-dot: #5a813b;
+  --panel-online-border: #96b782;
+  --panel-online-surface: #edf5e6;
+  --panel-call-ink: #9c3438;
+  --panel-call-border: #c05254;
+  --panel-call-surface: #fcf0ef;
+  --panel-wait-ink: #764b13;
+  --panel-wait-border: #ad7c38;
+  --panel-wait-surface: #fbefd9;
+  --panel-paused-dot: #dcb660;
+  --panel-offline-dot: #7d897a;
+  --panel-focus: #557638;
+}
+
+#controlPanelApplication .containerAll {
+  color: var(--panel-ink);
+  background: var(--panel-canvas);
+  border-color: var(--panel-border);
+  box-shadow: var(--panel-shadow);
+}
+
+#controlPanelApplication .pbxpanel {
+  border-color: var(--panel-border);
+  background: var(--panel-surface);
+  color: var(--panel-ink);
+  box-shadow: var(--panel-shadow);
+}
+
+#controlPanelApplication .pbxelement {
+  border-color: var(--panel-border);
+  background: var(--panel-card);
+  color: var(--panel-ink);
+  box-shadow: var(--panel-shadow);
+}
+
+#controlPanelApplication .pbxelement:hover {
+  border-color: var(--panel-border-strong);
+  box-shadow: var(--panel-shadow-raised);
+}
+
+#controlPanelApplication .pbxactive:where(.ExtensionStyle, .TrunkStyle) {
+  border-color: var(--panel-online-border);
+  background: var(--panel-online-surface);
+  box-shadow: var(--panel-shadow);
+}
+
+#controlPanelApplication .ExtensionStyle:has(.phone-icon img[src$="/phoneRinging.png"]) {
+  border-color: var(--panel-wait-border);
+  background: var(--panel-wait-surface);
+}
+
+#controlPanelApplication .panel-is-compact .ExtensionStyle:has(.phone-icon img[src$="/phoneRinging.png"]) .extension-card-heading::before {
+  background: var(--panel-wait-border);
+}
+
+#controlPanelApplication :is(.operator-title-container, .right-container .pbxpanel > dt, .parking-summary) {
+  border: 1px solid var(--panel-heading);
+  border-inline-start: 3px solid var(--panel-accent);
+  border-radius: 6px;
+  background: var(--panel-heading);
+  color: var(--panel-heading-ink);
+  box-shadow: none;
+}
+
+#controlPanelApplication :is(.operator-title-container, .right-container .pbxpanel > dt, .parking-summary):hover {
+  background: var(--panel-heading-hover);
+}
+
+#controlPanelApplication .operator-title-container > i,
+#controlPanelApplication .extension-disclosure i {
+  color: var(--panel-accent);
+}
+
+#controlPanelApplication .ExtensionStyle.is-selected {
+  outline: 2px solid var(--panel-focus);
+  outline-offset: 1px;
+}
+
+#controlPanelApplication :is(.extension-tools :is(input, select), .area-add-button, .dashboard-language-switch):focus-visible {
+  outline: 2px solid var(--panel-focus);
+  outline-offset: 1px;
+}
+
+#controlPanelApplication :is(.queue-reset, .panel-fullscreen, .panel-compact, .parking-summary, .extension-disclosure):focus-visible {
+  outline: 2px solid var(--panel-accent);
+  outline-offset: -2px;
+}
+
+#controlPanelApplication :is(.extension-number, .rtl-extension-number, .trunk-title,
+.queue-card-title bdi, .queue-waiting-caller bdi, .parking-row-content bdi) {
+  font-variant-numeric: tabular-nums;
+}
+
+#controlPanelApplication :is(.extension-number, .extension-card-name, .rtl-extension-number) {
+  color: var(--panel-ink);
+}
+
+#controlPanelApplication a.pbxtooltip > div {
+  border-color: var(--panel-border);
+  background: var(--panel-card);
+  color: var(--panel-ink);
+  box-shadow: var(--panel-shadow-raised);
+}
+
+#controlPanelApplication .agent-container .circle {
+  border-color: var(--panel-border-strong);
+}
+
+#controlPanelApplication .agent-container .green { background: var(--panel-online-dot); }
+#controlPanelApplication .agent-container .orange { background: var(--panel-wait-border); }
+#controlPanelApplication .agent-container .yellow { background: var(--panel-paused-dot); }
+#controlPanelApplication .agent-container .orange-yellow {
+  background: linear-gradient(90deg, var(--panel-wait-border) 50%, var(--panel-paused-dot) 50%);
+}
+#controlPanelApplication .agent-container :is(.red, .strong-red) { background: var(--panel-call-border); }
+#controlPanelApplication .agent-container :is(.gray, .unknown) { background: var(--panel-offline-dot); }
+
+.monitoring-credit {
+  margin: 20px 10px 10px;
+  padding: 14px 18px;
+  border: 1px solid var(--panel-border);
+  border-inline-start: 3px solid var(--panel-accent);
+  border-radius: 8px;
+  background: var(--panel-canvas);
+  text-align: center;
+}
+
+.monitoring-credit a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--panel-accent-ink);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.monitoring-credit img {
+  width: auto;
+  height: auto;
+  max-width: 110px;
+  max-height: 44px;
+  border-radius: 5px;
+}
+
+.notification-container.monitoring-notification {
+  color: var(--panel-ink);
+  box-shadow: var(--panel-shadow-raised);
+}
+
 #controlPanelApplication[dir="ltr"] {
   --monitor-direction: ltr;
 }
@@ -35,7 +205,7 @@
   padding: 3px 10px;
   border: 1px solid var(--panel-border);
   border-radius: 6px;
-  background: #fff;
+  background: var(--panel-card);
   color: var(--panel-heading);
   font-size: 12px;
   text-decoration: none;
@@ -44,7 +214,7 @@
 
 #controlPanelApplication .dashboard-language-switch[dir="rtl"] { direction: rtl !important; }
 #controlPanelApplication .dashboard-language-switch[dir="ltr"] { direction: ltr !important; }
-#controlPanelApplication .dashboard-language-switch:hover { background: var(--panel-surface); }
+#controlPanelApplication .dashboard-language-switch:hover { background: var(--panel-online-surface); }
 
 .pbxpanel {
   padding: 6px;
@@ -72,17 +242,17 @@
   align-items: center;
   gap: 6px;
   padding: 5px 10px;
-  border: 1px solid var(--panel-border, #c6d4d7);
+  border: 1px solid var(--panel-border);
   border-radius: 6px;
-  background: #fff;
-  color: var(--panel-heading, #285447);
+  background: var(--panel-card);
+  color: var(--panel-heading);
   cursor: pointer;
 }
 
 #controlPanelApplication .area-add-button:hover,
 #controlPanelApplication .area-add-button:focus-visible {
-  border-color: var(--panel-heading, #285447);
-  background: var(--panel-surface, #f1f5f5);
+  border-color: var(--panel-heading);
+  background: var(--panel-surface);
 }
 
 .pbxpanel h1 { font-size: 24px; font-weight: bold; margin: 10px 0; color: #2c3e50; }
@@ -194,7 +364,7 @@
   max-height: 705px;
   overflow-y: auto;
   scrollbar-width: thin;
-  scrollbar-color: #4caf50 #e8f5e8;
+  scrollbar-color: var(--panel-online-dot) var(--panel-neutral);
   line-height: initial;
   padding: 4px;
 }
@@ -202,11 +372,11 @@
   width: 5px;
 }
 .Extensions-List::-webkit-scrollbar-thumb, .queue-cards::-webkit-scrollbar-thumb, .Queue-Container-Agent-Client::-webkit-scrollbar-thumb, .parkinglots-list::-webkit-scrollbar-thumb {
-  background-color: #4caf50;
+  background-color: var(--panel-online-dot);
   border-radius: 3px;
 }
 .Extensions-List::-webkit-scrollbar-track, .queue-cards::-webkit-scrollbar-track, .Queue-Container-Agent-Client::-webkit-scrollbar-track, .parkinglots-list::-webkit-scrollbar-track {
-  background: #e8f5e8;
+  background: var(--panel-neutral);
   border-radius: 3px;
 }
 
@@ -226,8 +396,6 @@
   min-height: 29px;
   padding-inline: 8px;
   border-radius: 6px;
-  background: var(--panel-heading, #285447);
-  color: #fff;
   font-size: 13px;
   font-weight: 700;
   list-style: none;
@@ -270,12 +438,12 @@
   height: auto;
   margin: 4px 0;
   border-radius: 6px;
-  background: #fff;
+  background: var(--panel-card);
 }
 
 #controlPanelApplication .parking-row:has(.parking-call-info) {
-  border-color: #93bea7;
-  background: #e8f4ec;
+  border-color: var(--panel-online-border);
+  background: var(--panel-online-surface);
 }
 
 #controlPanelApplication .parking-row-content {
@@ -302,7 +470,7 @@
 }
 
 #controlPanelApplication :is(.parking-empty, .parking-slot-free) {
-  color: var(--panel-muted, #526975);
+  color: var(--panel-muted);
   font-size: 12px;
 }
 
@@ -311,7 +479,7 @@
   overflow-y: auto;
   padding-inline: 3px;
   scrollbar-width: thin;
-  scrollbar-color: #4caf50 #e8f5e8;
+  scrollbar-color: var(--panel-online-dot) var(--panel-neutral);
 }
 
 #controlPanelApplication .pbxpanel:fullscreen .queue-cards {
@@ -320,7 +488,7 @@
 }
 
 #controlPanelApplication :is(.Extensions-List, .queue-cards):focus-visible {
-  outline: 2px solid #347a62;
+  outline: 2px solid var(--panel-focus);
   outline-offset: -2px;
 }
 
@@ -328,7 +496,7 @@
   max-height: 205px;
   overflow-y: auto;
   scrollbar-width: thin;
-  scrollbar-color: #4caf50 #e8f5e8;
+  scrollbar-color: var(--panel-online-dot) var(--panel-neutral);
   padding: 4px;
 }
 
@@ -407,7 +575,7 @@ div.statusbar {
   overflow: auto;
   max-height: 150px;
   scrollbar-width: thin;
-  scrollbar-color: #4caf50 #e8f5e8;
+  scrollbar-color: var(--panel-online-dot) var(--panel-neutral);
   text-align: right;
   direction: rtl;
   padding: 4px;
@@ -612,8 +780,8 @@ div.statusbar {
   position: fixed;
   top: 10px;
   left: 10px; /* تغییر از right به left */
-  background: white;
-  border: 1px solid #cfd8dc;
+  background: var(--panel-card, white);
+  border: 1px solid var(--panel-border, #cfd8dc);
   padding: 10px;
   box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
   z-index: 2;
