@@ -1,5 +1,6 @@
 # ☎️ Issabel Call Monitoring
 
+[![Version 1.4](https://img.shields.io/badge/Version-1.4-285447)](https://github.com/voipiran/voiz-issabel-monitoring/releases/tag/1.4)
 ![Issabel 5](https://img.shields.io/badge/Issabel-5-285447)
 [![VoipIran.io](https://img.shields.io/badge/Website-VoipIran.io-285447)](https://voipiran.io)
 [![GitHub stars](https://img.shields.io/github/stars/voipiran/voiz-issabel-monitoring?logo=github&color=e0a52b)](https://github.com/voipiran/voiz-issabel-monitoring)
@@ -20,6 +21,9 @@
 - آمار صف شامل پاسخ‌داده‌شده، رهاشده، نرخ پاسخ و زمان انتظار، همراه با نمایش کنفرانس و پارکینگ جمع‌شونده
 - نمای فشرده و تمام‌صفحه، با دکمهٔ تغییر بین فارسی راست‌به‌چپ و انگلیسی چپ‌به‌راست
 
+- وب‌فون WebRTC داخلی برای تماس ورودی و خروجی، شماره‌گیر، تماس مستقیم با کلیک روی داخلی و تنظیمات مستقل هر اپراتور
+- پنل مستقل با آدرس `/monitoring` و ورود و سطح دسترسی ایزابل
+
 ## English
 
 Free, open-source live call monitoring for **Issabel 5**.
@@ -28,6 +32,9 @@ Free, open-source live call monitoring for **Issabel 5**.
 - Extension search, status filters, on-demand groups, and drag-to-call between extensions
 - Queue statistics, including answered and abandoned calls, answer rate, and wait times, plus conference monitoring and collapsible call parking
 - Compact and fullscreen views, with a switch between English LTR and Persian RTL
+
+- Integrated WebRTC Webphone for incoming and outgoing calls, keypad, click-to-call from extensions, and per-operator settings
+- Standalone `/monitoring` panel with Issabel authentication and access control
 
 ## نصب / Installation
 
@@ -45,11 +52,26 @@ curl -fL -o voiz-issabel-monitoring.zip \
 
 Open **PBX → Call Monitoring**. The first visit opens in English. Use **فارسی / English** in the header to switch languages. The browser remembers your choice.
 
+همچنین پنل مستقل در آدرس `https://ISSABEL-IP/monitoring` در دسترس است. ورود، خروج، احراز هویت دومرحله‌ای در صورت فعال بودن و مجوز Call Monitoring از همان ایزابل استفاده می‌کنند.
+
+The installer also enables the standalone panel at `https://ISSABEL-IP/monitoring`. It uses Issabel's existing login, logout, optional two-factor authentication and Call Monitoring access permission.
+
+برای رجیستر خودکار Webphone، داخلی SIP/PJSIP هر اپراتور را به حساب کاربری او در ایزابل اختصاص دهید. اگر داخلی اختصاص نیافته باشد، اپراتور می‌تواند از تنظیم سریع وب‌فون استفاده کند. تنظیمات و سوابق هر حساب در مرورگر مستقل هستند.
+
+For automatic Webphone registration, assign the operator's SIP/PJSIP extension to their Issabel user account. Users without an assigned extension can configure their SIP account in Webphone. Browser settings and call history are isolated per Issabel user.
+
 برای به‌روزرسانی، از ماژول فعلی نسخهٔ پشتیبان بگیرید و نصب‌کنندهٔ جدید را اجرا کنید. فایل `libs/config.php` حفظ می‌شود.
 
 To upgrade, back up the existing module and run the new installer. It preserves `libs/config.php`.
 
 ## Changelog
+
+### v1.4
+
+- Integrated bilingual WebRTC Webphone with inbound and outbound calls, dial pad, and click-to-call from monitored extensions.
+- Automatic registration for assigned operator extensions, manual setup for unassigned accounts, and per-user browser settings.
+- Standalone `/monitoring` panel with bilingual VoipIran login and Issabel access control.
+- Improved Webphone layout, registration status and recovery behavior.
 
 ### v1.2
 

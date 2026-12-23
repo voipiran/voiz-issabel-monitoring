@@ -43,6 +43,10 @@ function _moduleContent(&$smarty, $module_name)
         return handleJSON_pbxSnapshot($smarty, $module_name, NULL);
     }
 
+    if (isset($_REQUEST['action']) && $_REQUEST['action'] === 'webphoneIdentity') {
+        return handleJSON_webphoneIdentity($smarty, $module_name, NULL);
+    }
+
     load_language_module($module_name);
 
     //folder path for custom templates
@@ -86,8 +90,17 @@ function controlPanelLanguage($requested, $saved)
     return $saved === 'fa' ? 'fa' : 'en';
 }
 
+function controlPanelOperatorScope()
+{
+    global $pACL;
+    $username = isset($_SESSION['issabel_user']) ? $_SESSION['issabel_user'] : NULL;
+    $id = $username !== NULL && isset($pACL) ? $pACL->getIdUser($username) : FALSE;
+    return $id === FALSE ? '' : hash('sha256', 'issabel-webphone:' . $id . ':' . $username);
+}
+
 function handleHTML_mainReport($smarty, $module_name, $local_templates_dir)
 {
+    $standalone = defined('ISSABEL_CONTROL_PANEL_STANDALONE') && ISSABEL_CONTROL_PANEL_STANDALONE;
     $cookieName = 'issabel_control_panel_language';
     $requested = isset($_GET['panel_language']) ? $_GET['panel_language'] : NULL;
     $saved = isset($_COOKIE[$cookieName]) ? $_COOKIE[$cookieName] : NULL;
@@ -97,7 +110,7 @@ function handleHTML_mainReport($smarty, $module_name, $local_templates_dir)
         $cookiePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), "/\\") . '/';
         $secure = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
         if (setcookie($cookieName, $language, time() + 31536000, $cookiePath, '', $secure, TRUE)) {
-            Header('Location: index.php?menu=' . rawurlencode($module_name), TRUE, 303);
+            Header('Location: ' . ($standalone ? '/monitoring' : '/index.php?menu=' . rawurlencode($module_name)), TRUE, 303);
             return '';
         }
     }
@@ -118,8 +131,12 @@ function handleHTML_mainReport($smarty, $module_name, $local_templates_dir)
 
     modificarReferenciasLibreriasJS($smarty, $module_name);
     $json = new Services_JSON();
+    if (empty($_SESSION[$module_name]['queueResetToken'])) {
+        $_SESSION[$module_name]['queueResetToken'] = bin2hex(random_bytes(32));
+    }
     $smarty->assign(array(
         'title'                 => $translate('Control Panel'),
+        'PANEL_LANGUAGE_URL'    => ($standalone ? '/monitoring?' : '/index.php?menu=control_panel&') . 'panel_language=' . ($language === 'fa' ? 'en' : 'fa'),
         'LBL_EDIT_NAME'         => $translate('Edit Name'),
         'LBL_SAVE_NAME'         => $translate('Save'),
         'icon'                  => 'modules/' . $module_name . '/images/pbx_operator_panel.png',
@@ -140,6 +157,9 @@ function handleHTML_mainReport($smarty, $module_name, $local_templates_dir)
             'ESTADO_PANELES'      => $areaProp,
             'TIMESTAMP_START'    => time(),
             'PANEL_LANGUAGE'     => $language,
+            'PANEL_STANDALONE'   => $standalone,
+            'PANEL_OPERATOR_SCOPE' => controlPanelOperatorScope(),
+            'QUEUE_RESET_TOKEN'  => $_SESSION[$module_name]['queueResetToken'],
         )),
     ));
 
@@ -147,13 +167,24 @@ function handleHTML_mainReport($smarty, $module_name, $local_templates_dir)
     if (!is_file($local_templates_dir . '/panel.tpl') || !is_file($local_templates_dir . '/panel.fa.tpl')) {
         $local_templates_dir = dirname(__FILE__) . '/themes/default';
     }
-    return $smarty->fetch($local_templates_dir . '/' . $template);
+    $content = $smarty->fetch($local_templates_dir . '/' . $template);
+    if ($standalone) {
+        $smarty->assign(array(
+            'PANEL_LANGUAGE'  => $language,
+            'PANEL_DIRECTION' => $language === 'fa' ? 'rtl' : 'ltr',
+            'PANEL_USER'      => $_SESSION['issabel_user'],
+            'PANEL_CONTENT'   => $content,
+        ));
+        $GLOBALS['issabelControlPanelStandaloneHtml'] = $smarty->fetch(dirname(__FILE__) . '/themes/default/standalone.tpl');
+    }
+    return $content;
 }
 
 // A short request returning a fresh, complete snapshot. Authentication has
 // already run in Issabel; release its session lock before querying the PBX.
 function handleJSON_pbxSnapshot($smarty, $module_name, $local_templates_dir)
 {
+    $operatorScope = controlPanelOperatorScope();
     session_write_close();
     Header('Content-Type: application/json');
     Header('Cache-Control: no-store');
@@ -183,10 +214,63 @@ function handleJSON_pbxSnapshot($smarty, $module_name, $local_templates_dir)
         error_log('Call Monitoring snapshot: ' . $failure);
         $response = array('error' => 'Unable to load the current PBX state.', 'pbxchanges' => array());
     }
+    $response['operatorScope'] = $operatorScope;
     $json = new Services_JSON();
     return $json->encode($response);
 }
 
+/**
+ * Return only the authenticated operator's assigned SIP account. The native
+ * Issabel dispatcher has already checked module access; keep an explicit
+ * ACL check here because the response can contain the assigned SIP secret.
+ */
+function handleJSON_webphoneIdentity($smarty, $module_name, $local_templates_dir)
+{
+    global $pACL;
+    Header('Content-Type: application/json; charset=utf-8');
+    Header('Cache-Control: private, no-store');
+    Header('X-Content-Type-Options: nosniff');
+    Header('Cross-Origin-Resource-Policy: same-origin');
+    $json = new Services_JSON();
+
+    $username = isset($_SESSION['issabel_user']) ? $_SESSION['issabel_user'] : NULL;
+    $id = $username !== NULL && isset($pACL) ? $pACL->getIdUser($username) : FALSE;
+    if ($id === FALSE || !$pACL->isUserAuthorizedById($id, 'access', $module_name)) {
+        http_response_code(403);
+        return $json->encode(array('status' => 'error', 'message' => 'Access denied.'));
+    }
+
+    $extension = trim((string)$pACL->getUserExtension($username));
+    if (!preg_match('/^[0-9]{1,20}$/D', $extension)) $extension = '';
+    $identity = array(
+        'status' => 'success',
+        'scope' => controlPanelOperatorScope(),
+        'username' => $username,
+        'extension' => $extension,
+    );
+
+    // A lightweight session check must not return credentials.
+    $checkOnly = isset($_GET['check']) && $_GET['check'] === '1';
+    session_write_close();
+    if (!$checkOnly) {
+        $identity['sipPassword'] = '';
+        if ($extension !== '') {
+            $db = new paloDB(generarDSNSistema('asteriskuser', 'asterisk'));
+            // Issabel stores SIP/PJSIP account secrets in sip. Only fetch the
+            // device whose ID and assigned PBX user both match this operator.
+            $row = $db->getFirstRowQuery(
+                "SELECT s.data AS sip_secret FROM sip s INNER JOIN devices d ON d.id = s.id " .
+                "WHERE d.id = ? AND d.user = ? AND d.tech IN ('sip', 'pjsip') AND s.keyword = 'secret'",
+                TRUE, array($extension, $extension)
+            );
+            if (is_array($row) && isset($row['sip_secret'])) {
+                $identity['sipPassword'] = (string)$row['sip_secret'];
+            }
+            $db->disconnect();
+        }
+    }
+    return $json->encode($identity);
+}
 function handleJSON_pbxStatus($smarty, $module_name, $local_templates_dir)
 {
     require_once "modules/$module_name/libs/paloControlPanelStatus.class.php";
@@ -212,6 +296,35 @@ function handleJSON_pbxStatusShutdown($smarty, $module_name, $local_templates_di
 
 
 
+function handleJSON_resetQueueStats($smarty, $module_name, $local_templates_dir)
+{
+    Header('Content-Type: application/json');
+    Header('Cache-Control: no-store');
+    $json = new Services_JSON();
+    $error = array('status' => 'error', 'message' => _tr('Invalid or missing parameters'));
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+        http_response_code(405);
+        Header('Allow: POST');
+        return $json->encode($error);
+    }
+    $expectedToken = isset($_SESSION[$module_name]['queueResetToken']) ? $_SESSION[$module_name]['queueResetToken'] : '';
+    $token = isset($_POST['token']) && is_string($_POST['token']) ? $_POST['token'] : '';
+    if ($expectedToken === '' || !hash_equals($expectedToken, $token)) {
+        http_response_code(403);
+        return $json->encode(array('status' => 'error', 'message' => 'Invalid request token.'));
+    }
+    $queue = isset($_POST['queue']) && is_string($_POST['queue']) ? $_POST['queue'] : '';
+    if (!preg_match('/^[0-9]{1,20}$/D', $queue)) {
+        http_response_code(400);
+        return $json->encode($error);
+    }
+    session_write_close();
+    $pUtils = new paloControlPanelUtils();
+    if (!$pUtils->resetQueueStats($queue)) {
+        return $json->encode(array('status' => 'error', 'message' => $pUtils->errMsg));
+    }
+    return $json->encode(array('status' => 'success'));
+}
 function handleJSON_updateExtensionPanel($smarty, $module_name, $local_templates_dir)
 {
     $respuesta = array(

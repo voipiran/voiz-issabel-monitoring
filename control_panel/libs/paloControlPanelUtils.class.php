@@ -41,6 +41,35 @@ class paloControlPanelUtils
         }
     }
 
+    function resetQueueStats($queue)
+    {
+        if (!is_string($queue) || !preg_match('/^[0-9]{1,20}$/D', $queue)) {
+            $this->errMsg = 'Invalid queue.';
+            return FALSE;
+        }
+        $db = new paloDB(generarDSNSistema('asteriskuser', 'asterisk'));
+        $row = $db->getFirstRowQuery('SELECT extension FROM queues_config WHERE extension = ?', TRUE, array($queue));
+        $db->disconnect();
+        if (!is_array($row) || !isset($row['extension'])) {
+            $this->errMsg = 'Queue not found.';
+            return FALSE;
+        }
+        $ami = new AGI_AsteriskManager2();
+        if (!$ami->connect('localhost', 'admin', obtenerClaveAMIAdmin(), 'off')) {
+            $this->errMsg = 'Unable to connect to Asterisk Manager.';
+            return FALSE;
+        }
+        try {
+            $response = $ami->Command('queue reset stats ' . $queue);
+        } finally {
+            $ami->disconnect();
+        }
+        if (!isset($response['Response']) || !in_array($response['Response'], array('Follows', 'Success'), TRUE)) {
+            $this->errMsg = 'Unable to reset queue statistics.';
+            return FALSE;
+        }
+        return TRUE;
+    }
     function loadAreaProperties()
     {
     	$sql = 'SELECT name, width, description, color FROM area ORDER BY id';

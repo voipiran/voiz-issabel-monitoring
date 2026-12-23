@@ -1,0 +1,53 @@
+.monitoring-standalone {
+    margin: 0;
+    min-height: 100vh;
+    background: #f4f7f8;
+    color: #192b3a;
+    font-family: Arial, sans-serif;
+}
+@font-face {
+    font-family: MonitoringIRANSans;
+    src: url("../fonts/IRANSansWeb(FaNum).woff2") format("woff2");
+    font-display: swap;
+}
+html[lang="fa"] .monitoring-standalone { font-family: MonitoringIRANSans, Tahoma, sans-serif; }
+.monitoring-standalone-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 12px clamp(12px, 2vw, 28px);
+    min-height: 62px;
+    background: #142a3c;
+    color: #f1f6fa;
+    border-bottom: 1px solid #31485a;
+}
+.monitoring-standalone-brand,
+.monitoring-standalone-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: inherit;
+    min-width: 0;
+}
+.monitoring-standalone-brand:hover { color: #fff; text-decoration: none; }
+.monitoring-standalone-brand img { width: 110px; height: auto; border-radius: 4px; }
+.monitoring-standalone-brand span { font-size: 17px; font-weight: 700; }
+.monitoring-standalone-user { font-size: 13px; }
+.monitoring-standalone-user a {
+    color: #e1ebf2;
+    border: 1px solid #51697a;
+    border-radius: 8px;
+    padding: 6px 10px;
+    display: flex;
+    gap: 7px;
+    align-items: center;
+}
+.monitoring-standalone-user a:hover { color: #fff; background: #2a4558; text-decoration: none; }
+.monitoring-standalone-main { padding: 12px clamp(10px, 2vw, 28px) 24px; max-width: none; width: 100%; box-sizing: border-box; }
+@media (max-width: 480px) {
+    .monitoring-standalone-brand img { width: 86px; }
+    .monitoring-standalone-brand span { font-size: 13px; }
+    .monitoring-standalone-user { gap: 6px; }
+    .monitoring-standalone-user > i { display: none; }
+}

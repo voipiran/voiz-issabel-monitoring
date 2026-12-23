@@ -1,0 +1,153 @@
+/* The embedded operator phone keeps the original application views and controls. */
+:root { --brand:#14738a; --brand-2:#2199ab; --green:#75b63e; --red:#d74656; }
+[data-theme="dark"] { --phone:#142434; --surface:#1d3042; --surface-2:#263b4d; --border:#354c60; --ink:#eef5fa; --muted:#aabecd; --muted-2:#91a8b9; --brand:#b9e77c; --brand-2:#9acc62; --green:#b9e77c; --red:#f07878; }
+html, body, .frame { width:100%; height:100%; min-height:0; }
+body { display:block; background:var(--phone); padding:0; }
+.frame { display:block; }
+.phone { width:100%; height:100%; max-height:100%; border:0; border-radius:0; box-shadow:none; }
+.app-header { padding:12px 16px; }
+.app-header .statusbar { margin-bottom:8px; }
+.brand-mark { border-radius:10px; background:#c8ed81; color:#142434; box-shadow:none; font-size:20px; }
+.brand-name { font-size:16px; letter-spacing:0; }
+.header-btn { width:38px; height:38px; border-radius:8px; font-size:20px; }
+[data-theme="dark"] .app-header { background:#142434; border-color:#354c60; }
+[data-theme="dark"] .screen { background:#142434; }
+[data-theme="dark"] .header-btn { background:#223748; border-color:#3c5365; color:#e5edf5; }
+.view { padding:16px; scrollbar-width:thin; scrollbar-color:#71879a transparent; }
+.screen-title { margin-bottom:14px; }
+.screen-title strong { font-size:18px; letter-spacing:0; }
+[data-theme="dark"] .small-pill { background:#263d3a; color:#c8ed81; }
+#view-dial .number-card { border-radius:10px; min-height:60px; margin-bottom:12px; box-shadow:none; }
+#view-dial .number-input { direction:ltr; }
+[data-theme="dark"] #view-dial .number-card { background:#1d3042; border-color:#354c60; }
+[data-theme="dark"] #view-dial .number-input.has-value { color:#c8ed81; }
+#view-dial .keypad, .dtmf-panel, .call-row { direction:ltr; }
+#view-dial .keypad { gap:8px; }
+#view-dial .key { min-height:49px; border-radius:9px; box-shadow:none; }
+[data-theme="dark"] #view-dial .key { background:#213547; border-color:#354c60; color:#f2f7fc; }
+[data-theme="dark"] #view-dial .key:hover, [data-theme="dark"] #view-dial .key:active { background:#304b60; border-color:#7699aa; }
+#view-dial .key b { font-size:23px; }
+#view-dial .round.call { width:100%; max-width:142px; height:46px; border-radius:10px; color:#122234; background:#c8ed81; box-shadow:none; }
+#view-dial .round.call:hover { background:#e1f6b8; }
+#view-dial .round.ghost { border-radius:9px; }
+[data-theme="dark"] #view-dial .round.ghost { background:#223748; border-color:#3c5365; color:#dce7ef; }
+.call-top-card { border-radius:12px; box-shadow:none; background:#20394b; padding:15px; border:1px solid #3b566a; }
+.call-top-card:before { display:none; }
+.call-actions { grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+.call-actions .action { min-height:64px; border-radius:9px; font-size:12px; box-shadow:none; }
+[data-theme="dark"] .call-actions .action { background:#223748; border-color:#3c5365; color:#eef5fa; }
+[data-theme="dark"] .call-actions .action-circle { color:#acd5e2; }
+[data-theme="dark"] .call-actions .action.active { border-color:#c8ed81; background:#385144; color:#c8ed81; }
+[data-theme="dark"] .call-actions .action.active .action-circle { color:#c8ed81; }
+#hangup, #rejectIncoming { background:#c43e4e; color:#fff; border-radius:9px; box-shadow:none; }
+#acceptIncoming { background:#c8ed81; color:#142434; border-radius:9px; }
+.settings-accordion { border-radius:10px; box-shadow:none; margin-bottom:10px; }
+.settings-accordion-header { padding:12px; grid-template-columns:38px 1fr 18px; text-align:start; }
+.settings-accordion-icon { width:38px; height:38px; border-radius:8px; }
+[data-theme="dark"] .settings-accordion { background:#1d3042; border-color:#354c60; }
+[data-theme="dark"] .settings-accordion-icon { background:#304b45; color:#c8ed81; }
+[data-theme="dark"] .settings-accordion-title strong { color:#eef5fa; }
+[data-theme="dark"] .settings-accordion-title span { color:#aabecd; }
+.settings-input, .settings-select, .form-control { border-radius:8px; font-weight:500; }
+.settings-btn { border-radius:8px; }
+[data-theme="dark"] .settings-input, [data-theme="dark"] .settings-select, [data-theme="dark"] .form-control { background:#142434; color:#eef5fa; border-color:#486174; }
+[data-theme="dark"] .settings-btn.primary { background:#c8ed81; color:#132334; border-color:#c8ed81; }
+[data-theme="dark"] .settings-btn.secondary { background:#2c4558; color:#eef5fa; border-color:#486174; }
+[data-theme="dark"] .settings-btn.danger { background:#482b38; color:#ffc0c5; border-color:#754350; }
+[data-theme="dark"] .bottom, [data-theme="dark"] .agent-status { background:#142434; border-color:#354c60; }
+[data-theme="dark"] .bottom .nav.active { background:#c8ed81; color:#142434; }
+[data-theme="dark"] .bottom .nav:not(.active) { color:#aabecd; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline:2px solid #9bc65e; outline-offset:2px; }
+[dir="rtl"] .phone { font-family:Tahoma,Arial,sans-serif; }
+[dir="rtl"] .settings-input, [dir="rtl"] .transfer-input { direction:ltr; text-align:left; }
+[dir="rtl"] .number-input, [dir="rtl"] .call-number, [dir="rtl"] .call-time { direction:ltr; }
+[dir="rtl"] .settings-accordion-header { text-align:right; }
+[dir="rtl"] .form-group label { text-align:right; }
+@media (max-height:620px) { .view { padding:12px; } #view-dial .number-card { min-height:52px; } #view-dial .key { min-height:42px; } }
+
+.settings-subsection[hidden], #advancedAccountTools[hidden] { display:none !important; }
+.automatic-server { display:flex; align-items:center; gap:11px; padding:11px; border:1px solid var(--border); border-radius:8px; background:var(--surface-2); color:var(--ink); }
+.automatic-server > i { font-size:20px; color:var(--brand); }
+.automatic-server > div { min-width:0; display:grid; gap:4px; }
+.automatic-server strong { font-size:12px; }
+.automatic-server bdi { color:var(--muted); font-size:12px; overflow-wrap:anywhere; }
+#view-settings #saveSettings { min-height:44px; font-weight:800; }
+
+@font-face {
+    font-family: MonitorIRANSans;
+    src: url("../../../themes/default/fonts/IRANSansWeb(FaNum).woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+}
+@font-face {
+    font-family: MonitorIRANSans;
+    src: url("../../../themes/default/fonts/IRANSansWeb(FaNum)_Medium.woff2") format("woff2");
+    font-weight: 600;
+    font-display: swap;
+}
+@font-face {
+    font-family: MonitorIRANSans;
+    src: url("../../../themes/default/fonts/IRANSansWeb(FaNum)_Bold.woff2") format("woff2");
+    font-weight: 700 900;
+    font-display: swap;
+}
+[dir="rtl"] .phone, [dir="rtl"] .phone button, [dir="rtl"] .phone input, [dir="rtl"] .phone select, [dir="rtl"] .phone textarea { font-family: MonitorIRANSans, Tahoma, sans-serif; }
+[dir="rtl"] .phone .brand-name, [dir="rtl"] .phone .key, [dir="rtl"] .phone .number-input, [dir="rtl"] .phone .call-number, [dir="rtl"] .phone .call-time { font-family: Inter, Arial, sans-serif; }
+
+/* Fit the embedded phone to the actual iframe, with permanently visible navigation. */
+html, body, .frame { height: 100%; min-height: 0; max-height: 100%; overflow: hidden; }
+.phone {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+    height: 100%;
+    min-height: 0;
+    max-height: 100%;
+    overflow: hidden;
+}
+.phone .screen { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+.phone .view { flex: 1 1 0; height: auto; min-height: 0; overflow-x: hidden; overflow-y: auto; }
+.phone .bottom { height: 54px; min-height: 54px; }
+.phone .agent-status { height: 28px; min-height: 28px; }
+@media (max-height: 590px) {
+    .phone .app-header { padding: 8px 12px; }
+    .phone .app-header .statusbar { margin-bottom: 5px; }
+    #view-dial .number-card { min-height: 42px; margin-bottom: 7px; }
+    #view-dial .keypad { gap: 5px; margin-bottom: 6px; }
+    #view-dial .key { min-height: 38px; }
+    #view-dial .key b { font-size: 19px; }
+    #view-dial .round.call, #view-dial .round.ghost { height: 40px; }
+    #view-dial .screen-title { margin-bottom: 7px; }
+    #view-dial .call-row { margin-top: 4px; }
+    .phone .bottom { height: 48px; min-height: 48px; }
+    .phone .agent-status { height: 24px; min-height: 24px; }
+}
+
+#operatorAccountHint[hidden], .phone [hidden] { display: none !important; }
+#operatorAccountHint { font-size: 12px; line-height: 1.6; }
+.webphone-access-message { margin: 20px; padding: 14px; line-height: 1.8; font-size: 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 9px; color: var(--ink); }
+.phone input[readonly] { opacity: .8; cursor: default; }
+
+body > .frame[hidden] { display: none !important; }
+
+/* Recent calls and redial are high-contrast controls in both phone themes. */
+#view-dial .recent-dial-row { gap: 8px; min-height: 34px; margin: 0 0 10px; }
+#view-dial .recent-dial-row > div { gap: 6px; }
+#view-dial .recent-dial-button, #view-dial .recent-number {
+    min-height: 30px;
+    padding: 5px 10px;
+    border-radius: 8px;
+    border: 1px solid #c5d3dc;
+    background: #edf3f6;
+    color: #23495c;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+#view-dial .recent-number { direction: ltr; unicode-bidi: isolate; }
+#view-dial .recent-dial-button { color: #28542a; background: #e6f4dc; border-color: #c6deba; }
+[data-theme="dark"] #view-dial .recent-dial-button { color: #d9f5a8; background: #30483a; border-color: #608344; }
+[data-theme="dark"] #view-dial .recent-number { color: #e7f1f7; background: #263c4e; border-color: #466176; }
+#view-dial .recent-dial-button:hover, #view-dial .recent-number:hover { border-color: #6c9c50; }
+[data-theme="dark"] #view-dial .recent-dial-button:hover { background: #405d3e; }
+[data-theme="dark"] #view-dial .recent-number:hover { background: #365368; }
+#view-dial .recent-dial-button:focus-visible, #view-dial .recent-number:focus-visible { outline: 2px solid #93ba59; outline-offset: -2px; }

@@ -82,7 +82,7 @@ function verificar_error_session(respuesta)
 	if (respuesta['statusResponse'] == 'ERROR_SESSION') {
 		if (respuesta['error'] != null && respuesta['error'] != '')
 			alert(respuesta['error']);
-		window.open('index.php', '_self');
+		window.open(var_init.PANEL_STANDALONE ? '/monitoring' : '/index.php', '_self');
 	}
 }
 
@@ -949,7 +949,9 @@ $(document).ready(function() {
 	 * arrastrado además de recibir arrastres. */
 	App.DraggablePhoneIconView = App.DroppableIconView.extend({
         classNames: ['extension-originate-handle'],
-        attributeBindings: ['title'],
+        attributeBindings: ['title', 'role', 'tabindex'],
+        role: 'button',
+        tabindex: 0,
         uiType: ['draggable'],
         uiEvents: [],
         uiOptions: ['revert', 'cursor', 'zIndex', 'helper'],
@@ -961,23 +963,34 @@ $(document).ready(function() {
                 .appendTo(document.fullscreenElement || document.body);
         },
 
-		doubleClick: function (event) {
-			var targetExtension = this.get('context');
-			$.post('index.php?menu=' + module_name + '&rawmode=yes', {
-				menu:		module_name, 
-				rawmode:	'yes',
-				//action:		'hangupExtension',
-				target:		targetExtension.get('extension')
+		callFromWebphone: function(event) {
+            event.preventDefault();
+            event.stopPropagation();
+            var targetExtension = this.get('context.extension');
+            if (targetExtension !== null && targetExtension !== undefined) {
+                window.dispatchEvent(new CustomEvent('monitor-phone:call', {
+                    detail: { number: String(targetExtension) }
+                }));
+            }
+            return false;
+        },
 
-			},
-			function(respuesta) {
-				verificar_error_session(respuesta);
-				if (respuesta.status == 'error') {
-					alert(respuesta.message);
-				}
-			}.bind(this), 'json');
-		}
-	});
+        click: function(event) {
+            if (event.detail > 1 || (event.originalEvent && event.originalEvent.detail > 1)) {
+                event.stopPropagation();
+                return false;
+            }
+            return this.callFromWebphone(event);
+        },
+
+        keyDown: function(event) {
+            if (event.keyCode === 13 || event.keyCode === 32) {
+                if (!event.originalEvent || !event.originalEvent.repeat) return this.callFromWebphone(event);
+                event.preventDefault();
+                return false;
+            }
+        }
+    });
 	
 	/* El siguiente controlador es el controlador de más alto nivel. Este 
 	 * controlador modela el escritorio que se muestra en la pantalla. El 
@@ -1106,6 +1119,12 @@ $(document).ready(function() {
             request.done(function(response) {
                 if (this.stopping) return;
                 if (response) verificar_error_session(response);
+                if (response && response.operatorScope && var_init.PANEL_OPERATOR_SCOPE &&
+                    response.operatorScope !== var_init.PANEL_OPERATOR_SCOPE) {
+                    this.pbxStatus_shutdown();
+                    window.location.assign(var_init.PANEL_STANDALONE ? '/monitoring' : '/index.php?menu=control_panel');
+                    return;
+                }
                 if (!response || response.error || !response.snapshot || !Array.isArray(response.pbxchanges)) {
                     this.set('connected', false);
                     return;
@@ -1936,8 +1955,7 @@ function buttonWarning(number) {
 
 ////////////////////////////////////////////AGENTS CONTROL STATUS ////////////////////////////////////////////////////////////////////////////
 
-let solicitudEnCurso = false;
-let ultimoTiempoSolicitud = 0;
+
 
 // The first AMI snapshot already includes members and queue statistics.
 // Render it directly instead of making a second QueueStatus request.
@@ -1945,8 +1963,7 @@ function renderInitialQueues(queues) {
     if (queues.some(function(queue) {
         return !queue.memberRefresh || queue.Completed == null || queue.Abandoned == null;
     })) {
-        refreshQueues(); // Compatibility with an older backend during rollout.
-        return;
+        return; // The authenticated snapshot supplies the queue state.
     }
     actualizarUI(queues.map(function(queue) {
         var members = queue.memberRefresh.map(function(member) {
@@ -1961,32 +1978,6 @@ function renderInitialQueues(queues) {
         members.sort(function(a, b) { return parseInt(a.Location, 10) - parseInt(b.Location, 10); });
         return {Queue: String(queue.extension), Completed: queue.Completed, Abandoned: queue.Abandoned, Members: members};
     }));
-}
-
-function refreshQueues() {
-    if (solicitudEnCurso) {
-        return; // Evitar solicitudes adicionales si una ya está en curso
-    }
-
-    const tiempoActual = Date.now();
-    if (tiempoActual - ultimoTiempoSolicitud < 2000) {
-        return; // Evitar solicitudes adicionales dentro de los últimos 2 segundos
-    }
-
-    solicitudEnCurso = true;
-    
-    // Realizar la solicitud AJAX al servidor para obtener los datos
-    fetch('/modules/' + module_name + '/libs/utilities.php')
-        .then(response => response.json())
-        .then(data => {
-            actualizarUI(data);
-            solicitudEnCurso = false;
-            ultimoTiempoSolicitud = Date.now();
-        })
-        .catch(error => {
-            console.error('Error al obtener datos:', error);
-            solicitudEnCurso = false;
-        });
 }
 
 // Queue statistics are included in every one-second snapshot.
@@ -2144,24 +2135,22 @@ statusImage: '<i class="fa fa-phone-slash" style="color:#e74c3c; font-size:16px;
 
 
 function refreshQueueParameters(queue) {
-    var cadena = queue;
-    var expresionRegular = /\/(.+)/;
-    var coincidencias = cadena.match(expresionRegular);
-    var cleanQueue = coincidencias ? coincidencias[1] : null;
-
-    // Enviar el valor a PHP como una cadena simple en lugar de JSON
-    fetch('/modules/'+module_name+'/libs/utilities.php', {
-        method: 'POST',
-        body: 'cleanQueue=' + cleanQueue, // Enviar como una cadena simple
-        headers: {
-            'Content-Type': 'application/x-www-form-urlencoded' // Usar el tipo de contenido adecuado
+    var match = /^QUEUE\/([0-9]{1,20})$/.exec(String(queue || ''));
+    if (!match) return;
+    $.post('/index.php?menu=control_panel&rawmode=yes', {
+        menu: 'control_panel',
+        rawmode: 'yes',
+        action: 'resetQueueStats',
+        queue: match[1],
+        token: var_init.QUEUE_RESET_TOKEN
+    }, function(response) {
+        verificar_error_session(response);
+        if (response.status !== 'success') {
+            alert(response.message || (panelIsPersian() ? 'بازنشانی آمار صف ناموفق بود.' : 'Queue statistics could not be reset.'));
         }
-    })
-    .then(response => response.json())
-    .then(data => {
-        refreshQueues();
-    })
-    .catch(error => {
-        console.error('Error:', error);
+        // The next regular snapshot refreshes the numbers.
+    }, 'json').fail(function() {
+        alert(panelIsPersian() ? 'بازنشانی آمار صف ناموفق بود.' : 'Queue statistics could not be reset.');
     });
 }
+

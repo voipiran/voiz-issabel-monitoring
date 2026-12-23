@@ -1,0 +1,107 @@
+@font-face {
+    font-family: PanelIRANSans;
+    src: url("fonts/IRANSansWeb(FaNum).woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+}
+@font-face {
+    font-family: PanelIRANSans;
+    src: url("fonts/IRANSansWeb(FaNum)_Medium.woff2") format("woff2");
+    font-weight: 600;
+    font-display: swap;
+}
+@font-face {
+    font-family: PanelIRANSans;
+    src: url("fonts/IRANSansWeb(FaNum)_Bold.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+}
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+.panel-login {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: clamp(16px, 4vw, 48px);
+    display: grid;
+    place-items: center;
+    background: #edf2f5;
+    color: #172b3d;
+    font-family: Arial, Helvetica, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+html[lang="fa"] .panel-login { font-family: PanelIRANSans, Tahoma, sans-serif; }
+.panel-login-shell {
+    width: min(100%, 980px);
+    min-height: 545px;
+    display: grid;
+    grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+    border: 1px solid #dde5e9;
+    border-radius: 22px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 25px 70px #122a3d16;
+}
+.panel-login-brand {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 36px;
+    padding: clamp(25px, 5vw, 52px);
+    background: radial-gradient(ellipse at 95% 95%, #274d54 0%, transparent 57%), linear-gradient(148deg, #132b3c, #142434 80%);
+    color: #f3f7fa;
+}
+.panel-login-logo { align-self: flex-start; display: inline-flex; border-radius: 7px; overflow: hidden; }
+.panel-login-logo img { display: block; width: 174px; max-width: 100%; height: auto; }
+.panel-login-product { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #c8ed81; }
+.panel-login-brand h1 { font-size: clamp(28px, 4vw, 42px); line-height: 1.3; letter-spacing: -.035em; margin: 14px 0 14px; }
+html[lang="fa"] .panel-login-brand h1 { line-height: 1.6; letter-spacing: 0; }
+.panel-login-brand p { color: #bed0dc; font-size: 15px; line-height: 1.9; margin: 0; max-width: 32ch; }
+.panel-login-brand-footer a { color: #b4c7d1; font-size: 13px; text-decoration: none; }
+.panel-login-content { padding: 26px clamp(24px, 5vw, 62px) 42px; display: flex; flex-direction: column; }
+.panel-login-language { display: flex; justify-content: flex-end; }
+.panel-login-language a { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid #dce5e8; border-radius: 9px; text-decoration: none; color: #38516a; font-size: 13px; font-family: PanelIRANSans, Arial, sans-serif; font-weight: 600; }
+.panel-login-language a:hover { border-color: #9bb1ba; background: #f5f8fa; }
+.panel-login-form-area { flex: 1; display: flex; flex-direction: column; justify-content: center; width: 100%; max-width: 390px; margin: 16px auto 0; }
+.panel-login-symbol { display: inline-grid; place-items: center; width: 55px; height: 55px; border-radius: 15px; background: #e8f4d8; color: #416c30; margin-bottom: 18px; }
+.panel-login-denied { background: #fce8e8; color: #a43844; }
+.panel-login-form-area h2 { font-size: 30px; line-height: 1.4; letter-spacing: -.035em; margin: 0 0 9px; }
+html[lang="fa"] .panel-login-form-area h2 { font-size: 27px; letter-spacing: 0; }
+.panel-login-description { color: #657789; font-size: 14px; line-height: 1.8; margin: 0 0 24px; }
+.panel-login-form { display: grid; gap: 19px; }
+.panel-login-field { display: grid; gap: 8px; }
+.panel-login-field label { font-size: 13px; font-weight: 600; color: #263c50; }
+.panel-login-field input {
+    width: 100%; height: 48px; border-radius: 9px; padding: 0 13px;
+    background: #f8fafb; border: 1px solid #cfdae1; color: #1a2e42;
+    font: 400 15px Arial, sans-serif; direction: ltr;
+}
+.panel-login-field input:focus { outline: 2px solid #6c9c50; outline-offset: 2px; border-color: #6c9c50; }
+.panel-login-password { position: relative; }
+.panel-login-password input { padding-inline-end: 92px; }
+html[dir="rtl"] .panel-login-password input { padding-left: 92px; padding-right: 13px; }
+.panel-login-password button { position: absolute; inset-inline-end: 6px; top: 6px; bottom: 6px; border: 0; border-radius: 5px; padding: 0 10px; background: transparent; color: #536a76; font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
+.panel-login-password button:hover { background: #e5edf0; }
+.panel-login-submit {
+    width: 100%; min-height: 49px; border: 1px solid #bedf8a; border-radius: 10px;
+    background: #c8ed81; color: #152b36; font-family: inherit; font-size: 15px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; gap: 9px;
+    cursor: pointer; text-decoration: none; padding: 12px 15px; margin-top: 4px;
+}
+.panel-login-submit:hover { background: #bde56d; border-color: #a6c965; color: #152b36; }
+html[dir="rtl"] .panel-login-submit svg { transform: rotate(180deg); }
+.panel-login-error { margin: 0 0 18px; border: 1px solid #f0cace; border-radius: 9px; padding: 10px 12px; background: #fff1f1; color: #9b3946; font-size: 13px; line-height: 1.7; }
+.panel-login a:focus-visible, .panel-login button:focus-visible { outline: 2px solid #69974f; outline-offset: 3px; }
+@media (max-width: 680px) {
+    .panel-login { padding: 14px; }
+    .panel-login-shell { grid-template-columns: 1fr; min-height: 0; border-radius: 15px; }
+    .panel-login-brand { padding: 23px; gap: 20px; }
+    .panel-login-brand h1 { font-size: 25px; margin: 8px 0; }
+    .panel-login-brand p { font-size: 13px; max-width: none; }
+    .panel-login-logo img { width: 145px; }
+    .panel-login-brand-footer { display: none; }
+    .panel-login-content { padding: 19px 24px 30px; }
+    .panel-login-form-area { margin-top: 12px; }
+}
+

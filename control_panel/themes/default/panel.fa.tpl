@@ -559,7 +559,11 @@
 }
 
 #controlPanelApplication .ExtensionStyle .extension-originate-handle {
-  cursor: grab;
+  cursor: pointer;
+}
+#controlPanelApplication .ExtensionStyle .extension-originate-handle:focus-visible {
+  outline: 2px solid var(--panel-focus);
+  outline-offset: 2px;
 }
 
 #controlPanelApplication .ExtensionStyle.extension-drop-target {
@@ -904,6 +908,17 @@ img.extension-drag-preview {
 {/literal}
 </style>
 
+<link rel="stylesheet" href="modules/control_panel/webphone/panel-phone.css?v=7">
+<section id="monitorPhone" class="monitor-phone" dir="rtl">
+  <div class="monitor-phone-bar">
+    <button type="button" class="monitor-phone-toggle" aria-expanded="false" aria-controls="monitorPhonePopup"><span class="monitor-phone-icon"><i class="fa fa-phone" aria-hidden="true"></i></span><span>Webphone</span><i class="fa fa-chevron-down monitor-phone-chevron" aria-hidden="true"></i></button>
+    <span class="monitor-phone-status" role="status" data-state="Offline"><span class="monitor-phone-dot" aria-hidden="true"></span><span id="monitorPhoneStatus">آفلاین</span><bdi id="monitorPhoneExtension" class="monitor-phone-extension" dir="ltr" hidden></bdi></span>
+  </div>
+  <div id="monitorPhonePopup" class="monitor-phone-popup" hidden>
+    <iframe id="monitorPhoneFrame" src="modules/control_panel/webphone/index.html?lang=fa&amp;v=11" title="Webphone" allow="microphone; autoplay"></iframe>
+  </div>
+</section>
+<script src="modules/control_panel/webphone/panel-phone.js?v=8"></script>
 <div id="controlPanelApplication" lang="fa" dir="rtl">
 
 <style type="text/css">
@@ -936,7 +951,7 @@ img.extension-drag-preview {
                     <span class="dashboard-last-update">آخرین به‌روزرسانی موفق <bdi dir="ltr">{{lastSuccessfulUpdate}}</bdi></span>
                 {{/if}}
             </div>
-            <a class="dashboard-language-switch" href="index.php?menu=control_panel&amp;panel_language=en" lang="en" dir="ltr">English</a>
+            <a class="dashboard-language-switch" href="{/literal}{$PANEL_LANGUAGE_URL|escape:html}{literal}" lang="en" dir="ltr">English</a>
             </div>
             <div class="dashboard-summary">
                 <div class="dashboard-stat">
@@ -1211,7 +1226,7 @@ img.extension-drag-preview {
 {literal}
 <div class="phone-mail-container">
   <div class="phone-icon" style="float:left;">
-    {{view App.DraggablePhoneIconView iconBinding="view.extensionIcon" title="برای تماس، این آیکون را روی کارت داخلی مقصد بکشید"}}
+    {{view App.DraggablePhoneIconView iconBinding="view.extensionIcon" title="برای تماس با وب‌فون کلیک کنید یا برای تماس از این داخلی آیکون را بکشید"}}
   </div>
   {{#if unreadMail }}
   <div class="mail-icon" style="float:left; margin-left:4px;">

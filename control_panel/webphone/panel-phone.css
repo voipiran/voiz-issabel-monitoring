@@ -1,0 +1,91 @@
+@font-face {
+    font-family: MonitorIRANSans;
+    src: url("../themes/default/fonts/IRANSansWeb(FaNum).woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+}
+@font-face {
+    font-family: MonitorIRANSans;
+    src: url("../themes/default/fonts/IRANSansWeb(FaNum)_Medium.woff2") format("woff2");
+    font-weight: 600;
+    font-display: swap;
+}
+.monitor-phone {
+    position: relative;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    direction: ltr !important;
+    padding: 5px 0 10px;
+    margin: 0;
+    min-height: 50px;
+    font-family: Arial, sans-serif;
+}
+.monitor-phone[dir="rtl"] { font-family: MonitorIRANSans, Tahoma, sans-serif; }
+.monitor-phone-bar {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    direction: ltr;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+}
+.monitor-phone-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 5px 12px 5px 6px;
+    border: 1px solid #243b4e;
+    border-radius: 12px;
+    background: #142a3c;
+    color: #f1f7fb;
+    cursor: pointer;
+    font: 600 14px Arial, sans-serif;
+    box-shadow: 0 3px 8px #152d401c;
+    transition: background .15s, border-color .15s, box-shadow .15s;
+}
+.monitor-phone-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: #c8ed81;
+    color: #192d34;
+    font-size: 16px;
+}
+.monitor-phone-chevron { font-size: 10px; color: #b7cad5; transition: transform .15s; }
+.monitor-phone-toggle[aria-expanded="true"] .monitor-phone-chevron { transform: rotate(180deg); }
+.monitor-phone-toggle:hover, .monitor-phone-toggle[aria-expanded="true"] { background: #203c4e; border-color: #87a6ae; }
+.monitor-phone-toggle:focus-visible { outline: 2px solid #719b47; outline-offset: 3px; }
+.monitor-phone-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 12px;
+    min-height: 34px;
+    background: #eff2f5;
+    border: 1px solid #d9e1e7;
+    border-radius: 20px;
+    color: #566779;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    unicode-bidi: isolate;
+}
+.monitor-phone[dir="rtl"] .monitor-phone-status { direction: rtl; }
+.monitor-phone-dot { width: 8px; height: 8px; border-radius: 50%; background: #8896a3; box-shadow: 0 0 0 3px #8896a320; flex: none; }
+.monitor-phone-extension { font: 600 12px Arial,sans-serif; background: #fff; border: 1px solid currentColor; border-radius: 6px; padding: 2px 6px; opacity: .88; }
+.monitor-phone-extension[hidden] { display: none; }
+.monitor-phone-status[data-state="Registered"] { background: #e8f5e3; border-color: #c9e3be; color: #326b35; }
+.monitor-phone-status[data-state="Registered"] .monitor-phone-dot { background: #429a52; box-shadow: 0 0 0 3px #429a5225; }
+.monitor-phone-status[data-state="Registering"], .monitor-phone-status[data-state="Reconnecting"] { background: #fff5dc; border-color: #eedcb4; color: #8c621e; }
+.monitor-phone-status[data-state="Registering"] .monitor-phone-dot, .monitor-phone-status[data-state="Reconnecting"] .monitor-phone-dot { background: #c28a25; box-shadow: 0 0 0 3px #c28a2525; }
+.monitor-phone-status[data-state="Failed"], .monitor-phone-status[data-state="Network offline"] { background: #fcebec; border-color: #eed1d4; color: #9b3d4a; }
+.monitor-phone-status[data-state="Failed"] .monitor-phone-dot, .monitor-phone-status[data-state="Network offline"] .monitor-phone-dot { background: #d55a68; box-shadow: 0 0 0 3px #d55a6825; }
+.monitor-phone-popup { position: fixed; top: 0; right: 12px; left: auto; z-index: 10000; width: min(390px,calc(100vw - 24px)); height: min(710px,calc(100vh - 24px)); box-sizing: border-box; background: #132334; border: 1px solid #385166; border-radius: 12px; box-shadow: 0 20px 48px #07101c55; overflow: hidden; }
+.monitor-phone-popup[hidden] { display: none; }
+.monitor-phone iframe { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; max-height: 100%; border: 0; display: block; box-sizing: border-box; }
+
